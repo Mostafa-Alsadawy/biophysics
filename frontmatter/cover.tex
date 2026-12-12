@@ -1,0 +1,104 @@
+% ==============================================================================
+% frontmatter/cover.tex
+% Print-Friendly Vector Cover Page (Wide Central Illustration, Clean Authors & Edition)
+% ==============================================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % Reference origin at bottom-left corner of A4 page (21.0cm x 29.7cm)
+  \coordinate (SW) at (current page.south west);
+
+  % --------------------------------------------------------------------------
+  % 1. LEFT VERTICAL ACCENT STRIPES (x = 0 .. 1.50cm, full height)
+  % --------------------------------------------------------------------------
+  \fill[azharblue] (SW) rectangle ($(SW)+(1.00cm, 29.7cm)$);
+  \fill[bioteal] ($(SW)+(1.15cm, 0cm)$) rectangle ($(SW)+(1.38cm, 29.7cm)$);
+  \draw[azharblue!25, line width=0.5pt] ($(SW)+(1.50cm, 0cm)$) -- ($(SW)+(1.50cm, 29.7cm)$);
+
+  % --------------------------------------------------------------------------
+  % 2. INSTITUTIONAL HEADER (x = 2.4 .. 19.6cm, y = 25.0 .. 28.0cm)
+  % --------------------------------------------------------------------------
+  \node[anchor=north west, inner sep=0pt, text width=17.2cm, align=left]
+    at ($(SW)+(2.4cm, 28.0cm)$) {%
+      {\fontsize{15}{18}\selectfont\sffamily\bfseries\color{azharblue}AL-AZHAR UNIVERSITY}\\[4pt]
+      {\fontsize{11.5}{15}\selectfont\sffamily\bfseries\color{bioteal}Faculty of Science (Boys) -- Cairo}\\[3pt]
+      {\fontsize{10.5}{14}\selectfont\sffamily\color{textdark}Department of Physics \textbar{} Biophysics Division}%
+    };
+
+  \draw[azharblue!35, line width=0.8pt]
+    ($(SW)+(2.4cm, 25.1cm)$) -- ($(SW)+(19.6cm, 25.1cm)$);
+
+  % --------------------------------------------------------------------------
+  % 3. TITLE BLOCK (x = 2.4 .. 19.6cm, y = 19.8 .. 24.4cm)
+  % --------------------------------------------------------------------------
+  \node[anchor=north west, inner sep=0pt, text width=17.2cm, align=left]
+    at ($(SW)+(2.4cm, 24.3cm)$) {%
+      {\fontsize{9.5}{12}\selectfont\sffamily\bfseries\color{bioteal}%
+        PRACTICAL LABORATORY MANUAL}\\[10pt]
+      {\fontsize{31}{36}\selectfont\sffamily\bfseries\color{azharblue}%
+        EXPERIMENTAL BIOPHYSICS}\\[10pt]
+      {\fontsize{11}{15}\selectfont\sffamily\color{mutedgray}%
+        Undergraduate Practical Course in Experimental Biophysics}%
+    };
+
+  % Short thick accent rule below title block
+  \fill[bioteal] ($(SW)+(2.4cm, 20.15cm)$) rectangle ($(SW)+(6.2cm, 20.30cm)$);
+
+  % --------------------------------------------------------------------------
+  % 4. WIDE CENTRAL LABORATORY ILLUSTRATION (Replaces ECG Pulse Area)
+  %    Trimmed to landscape artwork bounds (1641 x 1423, W/H = 1.153)
+  %    At width=13.2cm, height = 11.45cm -> spans y = 8.05 .. 19.50cm
+  %    Pure white background, zero border/box
+  % --------------------------------------------------------------------------
+  \node[anchor=center, inner sep=0pt]
+    at ($(SW)+(11.0cm, 13.80cm)$)
+    {\includegraphics[width=13.2cm, trim=8bp 80bp 6bp 122bp, clip]{/home/m/Desktop/ITQAN/amrDesoky/figures/cover.jpeg}};
+
+  % --------------------------------------------------------------------------
+  % 5. AUTHORS SECTION (Clean Plain Typography on White Page, NO Card Boxes)
+  % --------------------------------------------------------------------------
+  \node[anchor=south west, inner sep=0pt] at ($(SW)+(2.4cm, 7.15cm)$)
+    {\footnotesize\sffamily\bfseries\color{mutedgray}PREPARED BY};
+
+  \draw[bioteal!55, line width=0.9pt]
+    ($(SW)+(2.4cm, 6.95cm)$) -- ($(SW)+(4.4cm, 6.95cm)$);
+
+  % Left author: Dr. Mahmoud Hassan
+  \node[anchor=north west, inner sep=0pt, text width=8.2cm, align=left]
+    at ($(SW)+(2.4cm, 6.65cm)$) {%
+      {\fontsize{13.5}{17}\selectfont\sffamily\bfseries\color{azharblue}Dr. Mahmoud Hassan}\\[4pt]
+      {\fontsize{9.5}{13.5}\selectfont\sffamily\color{textdark}%
+        Department of Physics, Biophysics Division\\
+        Faculty of Science, Al-Azhar University}%
+    };
+
+  % Right author: Dr. Amr Desouky
+  \node[anchor=north west, inner sep=0pt, text width=8.2cm, align=left]
+    at ($(SW)+(11.4cm, 6.65cm)$) {%
+      {\fontsize{13.5}{17}\selectfont\sffamily\bfseries\color{azharblue}Dr. Amr Desouky}\\[4pt]
+      {\fontsize{9.5}{13.5}\selectfont\sffamily\color{textdark}%
+        Department of Physics, Biophysics Division\\
+        Faculty of Science, Al-Azhar University}%
+    };
+
+  % --------------------------------------------------------------------------
+  % 6. FOOTER BAND (Plain Typography for First Edition, NO Box/Badge)
+  % --------------------------------------------------------------------------
+  \draw[azharblue!35, line width=0.8pt]
+    ($(SW)+(2.4cm, 3.6cm)$) -- ($(SW)+(19.6cm, 3.6cm)$);
+
+  \node[anchor=west, inner sep=0pt, align=left]
+    at ($(SW)+(2.4cm, 2.55cm)$) {%
+      {\fontsize{11}{14}\selectfont\sffamily\bfseries\color{azharblue}Academic Year 2026/2027}\\[2pt]
+      {\fontsize{9}{12}\selectfont\sffamily\color{mutedgray}Cairo, Egypt}%
+    };
+
+  \node[anchor=east, inner sep=0pt, align=right]
+    at ($(SW)+(19.6cm, 2.65cm)$) {%
+      {\fontsize{11.5}{14}\selectfont\sffamily\bfseries\color{bioteal}First Edition}%
+    };
+
+\end{tikzpicture}
+\end{titlepage}
+\hypersetup{pageanchor=true}

@@ -1,0 +1,251 @@
+% ==============================================================================
+% templates/post_lab_report.tex
+% Reusable 3-Page Exam-Prep Post-Lab Study & Evaluation Report
+% ==============================================================================
+\clearpage
+{\setlength{\parskip}{0pt}%
+
+% ==============================================================================
+% PAGE 1 OF 3: THEORY, GOVERNING LAWS & CONCEPTUAL FOUNDATION
+% ==============================================================================
+\begin{tcolorbox}[
+  enhanced,
+  colback=softbg,
+  colframe=azharblue!30,
+  boxrule=0.6pt,
+  borderline north={2.5pt}{0pt}{azharblue},
+  borderline south={1pt}{0pt}{bioteal},
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=0pt,
+  after skip=6pt
+]
+  {\sffamily\bfseries\footnotesize\color{white}%
+    \colorbox{azharblue}{\hspace{5pt}POST-LAB REPORT --- PAGE 1 OF 3\hspace{5pt}}}%
+  \hfill
+  {\sffamily\footnotesize\color{mutedgray}\textbf{Al-Azhar University -- Biophysics Division}}\\[3pt]
+  {\sffamily\bfseries\normalsize\color{azharblue}Experiment \currentexpnum:\hspace{0.4em}\currentexptitle}
+\end{tcolorbox}
+
+% --- Student Identification Strip ---------------------------------------------
+\begin{tcolorbox}[
+  enhanced,
+  colback=white,
+  colframe=rulegray,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=4pt,
+  before skip=0pt,
+  after skip=8pt
+]
+  \noindent
+  {\sffamily\small\textbf{Student Name:}\;\rule{5.6cm}{0.4pt}\hfill
+   \textbf{Group:}\;\rule{2.0cm}{0.4pt}\hfill
+   \textbf{Bench No.:}\;\rule{1.8cm}{0.4pt}}
+\end{tcolorbox}
+
+% --- 1. Objective / Aim of the Experiment -------------------------------------
+\noindent{\sffamily\bfseries\small\color{azharblue}1.\hspace{0.35em}Objective / Aim of the Experiment}%
+\hspace{0.5em}{\sffamily\scriptsize\color{mutedgray}(State the main scientific goal and the physical quantity determined.)}\par
+\vspace{3pt}
+\noindent\begin{tikzpicture}
+  \draw[rulegray, line width=0.65pt, rounded corners=2pt, fill=white]
+    (0,0) rectangle (\linewidth-1pt, 3.20cm);
+  \foreach \yline in {0.64, 1.28, 1.92, 2.56} {
+    \draw[rulegray!60, dashed, line width=0.35pt]
+      (0.35cm, \yline cm) -- (\linewidth-0.35cm-1pt, \yline cm);
+  }
+\end{tikzpicture}\par
+\vspace{8pt}
+
+% --- 2. Theoretical Background & Physical Principle ---------------------------
+\noindent{\sffamily\bfseries\small\color{azharblue}2.\hspace{0.35em}Theoretical Background \& Physical Principle}%
+\hspace{0.5em}{\sffamily\scriptsize\color{mutedgray}(Explain the physical phenomenon, assumptions, and biophysical significance.)}\par
+\vspace{3pt}
+\noindent\begin{tikzpicture}
+  \draw[rulegray, line width=0.65pt, rounded corners=2pt, fill=white]
+    (0,0) rectangle (\linewidth-1pt, 6.60cm);
+  \foreach \yline in {0.66, 1.32, 1.98, 2.64, 3.30, 3.96, 4.62, 5.28, 5.94} {
+    \draw[rulegray!60, dashed, line width=0.35pt]
+      (0.35cm, \yline cm) -- (\linewidth-0.35cm-1pt, \yline cm);
+  }
+\end{tikzpicture}\par
+\vspace{8pt}
+
+% --- 3. Governing Laws, Working Formulas & Symbol Definitions -----------------
+\noindent{\sffamily\bfseries\small\color{azharblue}3.\hspace{0.35em}Governing Laws, Working Formulas \& Definitions of Symbols}%
+\hspace{0.5em}{\sffamily\scriptsize\color{mutedgray}(Derive or state the equations and define every symbol with SI units.)}\par
+\vspace{3pt}
+\noindent\begin{tikzpicture}
+  \draw[rulegray, line width=0.65pt, rounded corners=2pt, fill=white]
+    (0,0) rectangle (\linewidth-1pt, 7.40cm);
+  \foreach \yline in {0.67, 1.34, 2.01, 2.68, 3.35, 4.02, 4.69, 5.36, 6.03, 6.70} {
+    \draw[rulegray!60, dashed, line width=0.35pt]
+      (0.35cm, \yline cm) -- (\linewidth-0.35cm-1pt, \yline cm);
+  }
+\end{tikzpicture}\par
+
+% ==============================================================================
+% PAGE 2 OF 3: PROCEDURE, DATA SUMMARY & CALCULATIONS
+% ==============================================================================
+\clearpage
+\begin{tcolorbox}[
+  enhanced,
+  colback=softbg,
+  colframe=azharblue!30,
+  boxrule=0.6pt,
+  borderline north={2.5pt}{0pt}{azharblue},
+  borderline south={1pt}{0pt}{bioteal},
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=0pt,
+  after skip=10pt
+]
+  {\sffamily\bfseries\footnotesize\color{white}%
+    \colorbox{bioteal}{\hspace{5pt}POST-LAB REPORT --- PAGE 2 OF 3\hspace{5pt}}}%
+  \hfill
+  {\sffamily\footnotesize\color{mutedgray}\textbf{Al-Azhar University -- Biophysics Division}}\\[3pt]
+  {\sffamily\bfseries\normalsize\color{azharblue}Experiment \currentexpnum:\hspace{0.4em}\currentexptitle}
+\end{tcolorbox}
+
+% --- 4. Apparatus & Key Experimental Procedure --------------------------------
+\noindent{\sffamily\bfseries\small\color{azharblue}4.\hspace{0.35em}Apparatus \& Key Experimental Procedure}%
+\hspace{0.5em}{\sffamily\scriptsize\color{mutedgray}(Summarize the setup, calibration precautions, and essential measurement steps.)}\par
+\vspace{3pt}
+\noindent\begin{tikzpicture}
+  \draw[rulegray, line width=0.65pt, rounded corners=2pt, fill=white]
+    (0,0) rectangle (\linewidth-1pt, 6.60cm);
+  \foreach \yline in {0.66, 1.32, 1.98, 2.64, 3.30, 3.96, 4.62, 5.28, 5.94} {
+    \draw[rulegray!60, dashed, line width=0.35pt]
+      (0.35cm, \yline cm) -- (\linewidth-0.35cm-1pt, \yline cm);
+  }
+\end{tikzpicture}\par
+\vspace{10pt}
+
+% --- 5. Summary of Measured Data & Final Results ------------------------------
+\noindent{\sffamily\bfseries\small\color{azharblue}5.\hspace{0.35em}Summary of Measured Data \& Final Results}%
+\hspace{0.5em}{\sffamily\scriptsize\color{mutedgray}(Tabulate key experimental values against reference standards where applicable.)}\par
+\vspace{4pt}
+\noindent{\renewcommand{\arraystretch}{1.80}%
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.7cm}|}
+  \hline
+  \rowcolor{softbg}
+  \textbf{\sffamily\footnotesize Quantity / Sample} &
+  \textbf{\sffamily\footnotesize Symbol} &
+  \textbf{\sffamily\footnotesize Experimental Value} &
+  \textbf{\sffamily\footnotesize Reference Value} &
+  \textbf{\sffamily\footnotesize Units} &
+  \textbf{\sffamily\footnotesize \% Error} \\
+  \hline
+  & & & & & \\ \hline
+  & & & & & \\ \hline
+  & & & & & \\ \hline
+  & & & & & \\ \hline
+  & & & & & \\ \hline
+\end{tabularx}}\par
+\vspace{10pt}
+
+% --- 6. Sample Calculations, Graphical Analysis & Error Propagation -----------
+\noindent{\sffamily\bfseries\small\color{azharblue}6.\hspace{0.35em}Sample Calculations, Graphical Analysis \& Error Propagation}%
+\hspace{0.5em}{\sffamily\scriptsize\color{mutedgray}(Show full numerical substitutions, slope/intercept values, and uncertainty analysis.)}\par
+\vspace{3pt}
+\noindent\begin{tikzpicture}
+  \draw[rulegray, line width=0.65pt, rounded corners=2pt, fill=white]
+    (0,0) rectangle (\linewidth-1pt, 7.20cm);
+  \foreach \yline in {0.72, 1.44, 2.16, 2.88, 3.60, 4.32, 5.04, 5.76, 6.48} {
+    \draw[rulegray!60, dashed, line width=0.35pt]
+      (0.35cm, \yline cm) -- (\linewidth-0.35cm-1pt, \yline cm);
+  }
+\end{tikzpicture}\par
+
+% ==============================================================================
+% PAGE 3 OF 3: DISCUSSION, CONCLUSION & EVALUATION QUESTION
+% ==============================================================================
+\clearpage
+\begin{tcolorbox}[
+  enhanced,
+  colback=softbg,
+  colframe=azharblue!30,
+  boxrule=0.6pt,
+  borderline north={2.5pt}{0pt}{azharblue},
+  borderline south={1pt}{0pt}{bioteal},
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=0pt,
+  after skip=10pt
+]
+  {\sffamily\bfseries\footnotesize\color{white}%
+    \colorbox{azharblue}{\hspace{5pt}POST-LAB REPORT --- PAGE 3 OF 3\hspace{5pt}}}%
+  \hfill
+  {\sffamily\footnotesize\color{mutedgray}\textbf{Al-Azhar University -- Biophysics Division}}\\[3pt]
+  {\sffamily\bfseries\normalsize\color{azharblue}Experiment \currentexpnum:\hspace{0.4em}\currentexptitle}
+\end{tcolorbox}
+
+% --- 7. Discussion of Results, Sources of Error & Biophysical Significance ----
+\noindent{\sffamily\bfseries\small\color{azharblue}7.\hspace{0.35em}Discussion of Results, Sources of Error \& Biophysical Significance}%
+\hspace{0.5em}{\sffamily\scriptsize\color{mutedgray}(Interpret physical trends, systematic/random errors, and physiological links.)}\par
+\vspace{3pt}
+\noindent\begin{tikzpicture}
+  \draw[rulegray, line width=0.65pt, rounded corners=2pt, fill=white]
+    (0,0) rectangle (\linewidth-1pt, 6.60cm);
+  \foreach \yline in {0.66, 1.32, 1.98, 2.64, 3.30, 3.96, 4.62, 5.28, 5.94} {
+    \draw[rulegray!60, dashed, line width=0.35pt]
+      (0.35cm, \yline cm) -- (\linewidth-0.35cm-1pt, \yline cm);
+  }
+\end{tikzpicture}\par
+\vspace{8pt}
+
+% --- 8. Conclusion ------------------------------------------------------------
+\noindent{\sffamily\bfseries\small\color{azharblue}8.\hspace{0.35em}Conclusion}%
+\hspace{0.5em}{\sffamily\scriptsize\color{mutedgray}(Summarize concisely the final verified findings of the experiment.)}\par
+\vspace{3pt}
+\noindent\begin{tikzpicture}
+  \draw[rulegray, line width=0.65pt, rounded corners=2pt, fill=white]
+    (0,0) rectangle (\linewidth-1pt, 3.20cm);
+  \foreach \yline in {0.64, 1.28, 1.92, 2.56} {
+    \draw[rulegray!60, dashed, line width=0.35pt]
+      (0.35cm, \yline cm) -- (\linewidth-0.35cm-1pt, \yline cm);
+  }
+\end{tikzpicture}\par
+\vspace{8pt}
+
+% --- 9. Evaluation Question (Self-Assessment) ---------------------------------
+\noindent{\sffamily\bfseries\small\color{azharblue}9.\hspace{0.35em}Evaluation Question (Self-Assessment)}\par
+\vspace{3pt}
+\begin{tcolorbox}[
+  enhanced,
+  colback=softbg,
+  colframe=azharblue!35,
+  boxrule=0.6pt,
+  borderline west={3.5pt}{0pt}{bioteal},
+  arc=2pt,
+  left=9pt,
+  right=9pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=0pt,
+  after skip=5pt
+]
+  {\small\sffamily\color{textdark}\textbf{Question:}\hspace{0.4em}\currentevalquestion}
+\end{tcolorbox}
+\noindent\begin{tikzpicture}
+  \draw[rulegray, line width=0.65pt, rounded corners=2pt, fill=white]
+    (0,0) rectangle (\linewidth-1pt, 7.40cm);
+  \foreach \yline in {0.67, 1.34, 2.01, 2.68, 3.35, 4.02, 4.69, 5.36, 6.03, 6.70} {
+    \draw[rulegray!60, dashed, line width=0.35pt]
+      (0.35cm, \yline cm) -- (\linewidth-0.35cm-1pt, \yline cm);
+  }
+\end{tikzpicture}\par
+}

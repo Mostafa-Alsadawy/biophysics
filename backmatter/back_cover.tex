@@ -1,0 +1,93 @@
+% ==============================================================================
+% backmatter/back_cover.tex
+% Print-Friendly Vector Back Cover Page Matching Front Cover Visual Identity
+% ==============================================================================
+\clearpage
+\thispagestyle{empty}
+\hypersetup{pageanchor=false}
+\null
+\begin{tikzpicture}[remember picture, overlay]
+  \coordinate (SW) at (current page.south west);
+
+  % --------------------------------------------------------------------------
+  % 1. RIGHT VERTICAL ACCENT STRIPES (Mirrored from Front Cover: x = 19.50 .. 21.0cm)
+  % --------------------------------------------------------------------------
+  \draw[azharblue!25, line width=0.5pt]
+    ($(SW)+(19.50cm, 0cm)$) -- ($(SW)+(19.50cm, 29.7cm)$);
+  \fill[bioteal]
+    ($(SW)+(19.62cm, 0cm)$) rectangle ($(SW)+(19.85cm, 29.7cm)$);
+  \fill[azharblue]
+    ($(SW)+(20.00cm, 0cm)$) rectangle ($(SW)+(21.00cm, 29.7cm)$);
+
+  % --------------------------------------------------------------------------
+  % 2. TOP MANUAL IDENTITY HEADER (x = 2.2 .. 18.4cm, y = 25.8 .. 27.5cm)
+  % --------------------------------------------------------------------------
+  \node[
+    anchor=north west,
+    fill=azharblue,
+    text=white,
+    rounded corners=2pt,
+    inner xsep=10pt,
+    inner ysep=5pt,
+    font=\sffamily\bfseries\footnotesize
+  ] at ($(SW)+(2.2cm, 27.5cm)$) {EXPERIMENTAL BIOPHYSICS -- PRACTICAL LABORATORY MANUAL};
+
+  \draw[bioteal, line width=1.4pt]
+    ($(SW)+(2.2cm, 26.35cm)$) -- ($(SW)+(18.4cm, 26.35cm)$);
+
+  % --------------------------------------------------------------------------
+  % 3. BOOK SYNOPSIS (x = 2.2 .. 18.4cm, y = 18.6 .. 25.5cm)
+  % --------------------------------------------------------------------------
+  \node[anchor=north west, inner sep=0pt, text width=16.2cm, align=left]
+    at ($(SW)+(2.2cm, 25.5cm)$) {%
+      {\fontsize{16}{20}\selectfont\sffamily\bfseries\color{azharblue}About This Manual}\\[10pt]
+      {\fontsize{10.5}{16}\selectfont\rmfamily\color{textdark}%
+        Designed specifically for \textbf{third-year undergraduate Biophysics students} at the Faculty of Science, Al-Azhar University, this practical laboratory manual bridges fundamental physical principles with quantitative biological and physiological applications.\\[8pt]
+        Each laboratory unit pairs concise theoretical derivations and biological relevance with structured experimental protocols, SI-standardized observation tables, and an exam-oriented \textit{Post-Lab Evaluation \& Self-Summary} sheet. By guiding students to articulate physical laws in their own words, propagate experimental uncertainties, and interpret graphical trends, this manual fosters rigorous scientific habits essential for advanced biophysical research and clinical instrumentation.}%
+    };
+
+  % --------------------------------------------------------------------------
+  % 4. CORE LABORATORY SAFETY & ACADEMIC INTEGRITY BOX (x = 2.2 .. 18.4cm, y = 10.3 .. 17.5cm)
+  % --------------------------------------------------------------------------
+  \fill[softbg, rounded corners=3pt]
+    ($(SW)+(2.2cm, 10.3cm)$) rectangle ($(SW)+(18.4cm, 17.5cm)$);
+  \draw[azharblue!35, line width=0.7pt, rounded corners=3pt]
+    ($(SW)+(2.2cm, 10.3cm)$) rectangle ($(SW)+(18.4cm, 17.5cm)$);
+  \fill[azharblue]
+    ($(SW)+(2.2cm, 17.28cm)$) rectangle ($(SW)+(18.4cm, 17.5cm)$);
+  \fill[bioteal]
+    ($(SW)+(2.2cm, 10.3cm)$) rectangle ($(SW)+(2.35cm, 17.28cm)$);
+
+  \node[anchor=north west, inner sep=0pt, text width=15.0cm, align=left]
+    at ($(SW)+(2.85cm, 16.85cm)$) {%
+      {\fontsize{12.5}{16}\selectfont\sffamily\bfseries\color{azharblue}%
+        \faIcon{shield-alt}\hspace{0.55em}Core Laboratory Safety \& Academic Integrity}\\[10pt]
+      {\fontsize{9.8}{14.5}\selectfont\rmfamily\color{textdark}%
+        \textbf{1.\hspace{0.4em}Laboratory Readiness \& Personal Safety:} Wear a clean lab coat and closed-toe shoes at all times. Inspect glassware, capillary tubes, and electrical leads before use, and never pipette liquids by mouth.\\[6pt]
+        \textbf{2.\hspace{0.4em}Equipment Care:} Operate optical, thermal, and electronic instruments strictly within rated limits under demonstrator supervision; report breakages or faults immediately.\\[6pt]
+        \textbf{3.\hspace{0.4em}Data Integrity:} Record primary observations directly in ink during the laboratory session. Fabrication, alteration, or unauthorized copying of experimental readings or post-lab summaries is strictly prohibited.\\[6pt]
+        \textbf{4.\hspace{0.4em}Bench Restoration:} Clean glassware, power down apparatus, and leave your workstation dry and orderly prior to demonstrator sign-off.}%
+    };
+
+  % --------------------------------------------------------------------------
+  % 5. INSTITUTIONAL FOOTER (x = 2.2 .. 18.4cm, y = 2.0 .. 5.2cm)
+  % --------------------------------------------------------------------------
+  \draw[azharblue!35, line width=0.8pt]
+    ($(SW)+(2.2cm, 5.2cm)$) -- ($(SW)+(18.4cm, 5.2cm)$);
+
+  \node[anchor=north west, inner sep=0pt, text width=11.0cm, align=left]
+    at ($(SW)+(2.2cm, 4.75cm)$) {%
+      {\fontsize{12}{15}\selectfont\sffamily\bfseries\color{azharblue}AL-AZHAR UNIVERSITY}\\[3pt]
+      {\fontsize{10}{13.5}\selectfont\sffamily\bfseries\color{bioteal}Faculty of Science (Boys) -- Cairo}\\[2pt]
+      {\fontsize{9.5}{13}\selectfont\sffamily\color{textdark}Department of Physics -- Biophysics Division}%
+    };
+
+  \node[anchor=north east, inner sep=0pt, align=right]
+    at ($(SW)+(18.4cm, 4.75cm)$) {%
+      {\fontsize{10}{13.5}\selectfont\sffamily\bfseries\color{azharblue}First Edition}\\[3pt]
+      {\fontsize{9.5}{13}\selectfont\sffamily\color{mutedgray}Academic Year 2026/2027}\\[2pt]
+    };
+
+\end{tikzpicture}
+\clearpage
+\hypersetup{pageanchor=true}

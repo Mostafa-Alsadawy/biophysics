@@ -1,0 +1,30 @@
+% ==============================================================================
+% main.tex
+% Al-Azhar University - Faculty of Science (Boys) - Cairo
+% Department of Physics - Biophysics Division
+% Experimental Biophysics: Practical Laboratory Manual
+% ==============================================================================
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+\input{core/preamble.tex}
+
+\begin{document}
+
+% --- Front Matter -------------------------------------------------------------
+\frontmatter
+\input{frontmatter/cover.tex}
+\input{frontmatter/acknowledgments.tex}
+
+\clearpage
+\tableofcontents
+
+% --- Main Matter (Experiments) ------------------------------------------------
+\mainmatter
+\input{experiments/exp01_viscosity/exp01.tex}
+\input{experiments/exp02_template/exp02.tex}
+
+% --- Back Matter (Back Cover) -------------------------------------------------
+\backmatter
+\input{backmatter/back_cover.tex}
+
+\end{document}

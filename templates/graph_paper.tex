@@ -1,0 +1,31 @@
+% ==============================================================================
+% templates/graph_paper.tex
+% Reusable Full-Page Graph Paper (Pure TikZ: 1 cm Major & 2 mm Minor Sub-Grid)
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+
+% --- Compact Metadata Strip Above Grid ----------------------------------------
+\noindent
+{\sffamily\bfseries\small\color{azharblue}Experiment \currentexpnum\hspace{0.35em}--\hspace{0.35em}Millimeter Graph Sheet}%
+\hfill
+{\sffamily\footnotesize\color{mutedgray}%
+  Name:\;\rule{2.8cm}{0.4pt}\;\;
+  Date:\;\rule{1.8cm}{0.4pt}\;\;
+  Scale:\;\rule{2.2cm}{0.4pt}}
+
+\vspace{0.35cm}
+
+% --- Pure TikZ Grid (16 cm x 21 cm: 1 cm Major / 2 mm Minor) ------------------
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % Minor 2 mm sub-grid (light teal/gray for low-ink printing)
+  \draw[step=0.2cm, bioteal!22!gray!26, line width=0.18pt] (0,0) grid (16,21);
+
+  % Major 1 cm grid
+  \draw[step=1.0cm, bioteal!55!azharblue!48, line width=0.55pt] (0,0) grid (16,21);
+
+  % Clean outer border
+  \draw[azharblue!65, line width=0.8pt] (0,0) rectangle (16,21);
+\end{tikzpicture}
+\end{center}

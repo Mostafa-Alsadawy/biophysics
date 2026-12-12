@@ -1,0 +1,93 @@
+% ==============================================================================
+% experiments/exp02_template/exp02.tex
+% Reusable Boilerplate Template for Future Biophysics Experiments
+%
+% HOW TO USE THIS TEMPLATE:
+%   1. Duplicate this folder (e.g., experiments/exp02_surface_tension/).
+%   2. Rename exp02.tex if desired and update the \experiment command below.
+%   3. Fill in the callout boxes, theory, apparatus, procedure, and data table.
+%   4. Include the new file in main.tex using \input{experiments/...}.
+% ==============================================================================
+
+\experiment[Template Experiment]{2}{Experiment Title Placeholder}
+
+\begin{objectivesbox}
+  \begin{itemize}
+    \item State the primary physical and biophysical principle investigated in this experiment.
+    \item Specify the key quantitative parameter(s) to be measured and calculated.
+    \item Identify the graphical or statistical analysis technique required (e.g., linear regression, error propagation).
+  \end{itemize}
+\end{objectivesbox}
+
+\begin{biorelevance}
+  Describe briefly how this physical phenomenon relates to biological systems, physiological processes, cellular biophysics, or medical diagnostics.
+\end{biorelevance}
+
+\begin{safetybox}
+  \begin{itemize}
+    \item List specific electrical, optical, chemical, thermal, or mechanical hazards relevant to this setup.
+    \item Specify required personal protective equipment and safe equipment shutdown steps.
+  \end{itemize}
+\end{safetybox}
+
+\section{Theoretical Background}
+Present the governing physical laws, definitions, and working equations needed to analyze the experiment. Use numbered equations for expressions referenced in the procedure or post-lab report:
+\begin{equation}
+  Y = m X + c
+  \label{eq:template_linear}
+\end{equation}
+Define all symbols and specify their standard SI units using \texttt{\textbackslash unit\{...\}} (e.g., \unit{\meter}, \unit{\newton\per\meter}, \unit{\milli\pascal\second}).
+
+\section{Apparatus \& Materials}
+\begin{itemize}
+  \item Instrument / Sensor 1 (with range and resolution, e.g., \qtyrange{0}{100}{\milli\volt}, $\pm \qty{0.1}{\milli\volt}$).
+  \item Instrument / Apparatus 2.
+  \item Test samples and reference materials.
+\end{itemize}
+
+\section{Experimental Procedure}
+\begin{enumerate}
+  \item \textbf{Calibration \& Setup:} Describe zeroing, alignment, or baseline calibration steps.
+  \item \textbf{Primary Measurements:} Detail step-by-step data acquisition and recommended number of trials.
+  \item \textbf{Variation of Independent Parameter:} Explain how the independent variable is incremented across runs.
+  \item \textbf{Data Reduction:} Specify what derived quantities are computed and what graph (if any) is plotted.
+\end{enumerate}
+
+\section{Data \& Observations}
+
+\begin{table}[H]
+  \centering
+  \caption{Template data table for experimental measurements (replace headers and units as needed).}
+  \label{tab:exp02_data}
+  \renewcommand{\arraystretch}{1.65}%
+  \begin{tabularx}{\linewidth}{@{} l *{4}{>{\centering\arraybackslash}X} @{}}
+    \toprule
+    \textbf{Trial / Condition} &
+    \textbf{Quantity $X$} (\unit{\meter}) &
+    \textbf{Reading $Y_1$} (\unit{\second}) &
+    \textbf{Reading $Y_2$} (\unit{\second}) &
+    \textbf{Derived Value} (\unit{\meter\per\second}) \\
+    \midrule
+    Trial 1 & & & & \\ \hline
+    Trial 2 & & & & \\ \hline
+    Trial 3 & & & & \\ \hline
+    Trial 4 & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Discussion \& Review Questions}
+\begin{enumerate}
+  \item Conceptual question addressing the physical interpretation of the slope or intercept.
+  \item Error-analysis question identifying the dominant source of systematic or random uncertainty.
+  \item Biophysical application question linking laboratory results to physiological or clinical phenomena.
+\end{enumerate}
+
+% --- Custom Evaluation Question & Post-Lab Study Sheet ------------------------
+% Customize the evaluation question for this experiment before including the report:
+\setevalquestion{State the governing equation verified in this experiment, identify the physical meaning of the slope and intercept of your plot, and explain how the dominant experimental uncertainty affects the final result.}
+\input{templates/post_lab_report.tex}
+
+% --- Optional Millimeter Graph Paper ------------------------------------------
+% Uncomment the line below if this experiment requires manual plotting on graph paper:
+% \input{templates/graph_paper.tex}

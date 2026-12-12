@@ -1,0 +1,264 @@
+% ==============================================================================
+% core/preamble.tex
+% Master Preamble for Al-Azhar University Practical Biophysics Lab Manual
+% ==============================================================================
+
+% --- Encoding & Typography ----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{microtype}
+\usepackage[skip=6pt plus 2pt, indent=0pt]{parskip}
+
+% --- Page Geometry ------------------------------------------------------------
+\usepackage[
+  a4paper,
+  top=2.5cm,
+  bottom=2.5cm,
+  left=2.2cm,
+  right=2.2cm,
+  headheight=22pt,
+  headsep=0.8cm,
+  footskip=1.2cm
+]{geometry}
+
+% --- Color Palette ------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{azharblue}{HTML}{0D3B66}
+\definecolor{bioteal}{HTML}{1B998B}
+\definecolor{softbg}{HTML}{F4F7F9}
+\definecolor{warnred}{HTML}{D90429}
+\definecolor{textdark}{HTML}{1E293B}
+\definecolor{mutedgray}{HTML}{64748B}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\color{textdark}
+
+% --- Mathematics & Scientific Units -------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\sisetup{
+  per-mode=symbol,
+  uncertainty-mode=separate,
+  detect-weight=true,
+  detect-family=true
+}
+
+% --- Tables, Lists & Figures --------------------------------------------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=azharblue},
+  textfont={color=textdark},
+  skip=6pt
+}
+
+\setlist[itemize]{leftmargin=1.5em, itemsep=3pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=4pt, topsep=4pt}
+
+% --- Graphics & Icons ---------------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{
+  calc,
+  positioning,
+  decorations.pathmorphing,
+  patterns,
+  shapes.geometric
+}
+\usepackage{fontawesome5}
+
+% --- Colored Callout Boxes (tcolorbox) ----------------------------------------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{objectivesbox}[1][Learning Objectives]{
+  enhanced,
+  breakable,
+  colback=softbg,
+  colframe=azharblue,
+  colbacktitle=azharblue,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\normalsize,
+  title={\faBullseye\hspace{0.6em}#1},
+  boxrule=0.6pt,
+  borderline west={3.5pt}{0pt}{azharblue},
+  arc=3pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  toptitle=5pt,
+  bottomtitle=5pt,
+  before skip=10pt,
+  after skip=10pt
+}
+
+\newtcolorbox{biorelevance}[1][Biophysical \& Clinical Relevance]{
+  enhanced,
+  breakable,
+  colback=bioteal!7!white,
+  colframe=bioteal,
+  colbacktitle=bioteal,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\normalsize,
+  title={\faDna\hspace{0.6em}#1},
+  boxrule=0.6pt,
+  borderline west={3.5pt}{0pt}{bioteal},
+  arc=3pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  toptitle=5pt,
+  bottomtitle=5pt,
+  before skip=10pt,
+  after skip=10pt
+}
+
+\newtcolorbox{safetybox}[1][Laboratory Safety \& Handling Precautions]{
+  enhanced,
+  breakable,
+  colback=warnred!6!white,
+  colframe=warnred,
+  colbacktitle=warnred,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\normalsize,
+  title={\faExclamationTriangle\hspace{0.6em}#1},
+  boxrule=0.6pt,
+  borderline west={3.5pt}{0pt}{warnred},
+  arc=3pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  toptitle=5pt,
+  bottomtitle=5pt,
+  before skip=10pt,
+  after skip=10pt
+}
+
+% --- Sectioning & TOC Styling -------------------------------------------------
+\usepackage{titlesec}
+
+% Clean styling for standard chapters (e.g., Table of Contents)
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{azharblue}}
+  {}
+  {0pt}
+  {\Huge}
+  [\vspace{4pt}{\color{bioteal}\titlerule[1.5pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\large\sffamily\bfseries\color{azharblue}}
+  {\thesection}
+  {0.7em}
+  {}
+  [\vspace{2pt}{\color{bioteal!50}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\sffamily\bfseries\color{bioteal!85!black}}
+  {\thesubsection}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% --- Headers & Footers (fancyhdr) ---------------------------------------------
+\usepackage{fancyhdr}
+
+\fancypagestyle{fancy}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\color{azharblue}\textbf{Experimental Biophysics}}
+  \fancyhead[R]{\footnotesize\sffamily\color{bioteal}\nouppercase{\leftmark}}
+  \renewcommand{\headrulewidth}{0.6pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{bioteal!60}\leaders\hrule height \headrulewidth\hfill}}
+  \fancyfoot[L]{\footnotesize\sffamily\color{mutedgray}Al-Azhar University -- Faculty of Science -- Biophysics Division}
+  \fancyfoot[R]{\footnotesize\sffamily\color{azharblue}\textbf{Page \thepage}}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{azharblue!25}\leaders\hrule height \footrulewidth\hfill}}
+}
+
+% Plain page style for chapter/experiment start pages: NO header to prevent overlap
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\headrule}{}
+  \fancyfoot[L]{\footnotesize\sffamily\color{mutedgray}Al-Azhar University -- Faculty of Science -- Biophysics Division}
+  \fancyfoot[R]{\footnotesize\sffamily\color{azharblue}\textbf{Page \thepage}}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{azharblue!25}\leaders\hrule height \footrulewidth\hfill}}
+}
+
+\pagestyle{fancy}
+
+% --- Active Experiment Metadata & Banner Command ------------------------------
+\newcommand{\currentexpnum}{0}
+\newcommand{\currentexptitle}{Biophysics Laboratory Experiment}
+\newcommand{\defaultevalquestion}{Explain the physical significance of the main parameter determined in this experiment, state how the dominant source of experimental error affects the final result, and discuss one biophysical or clinical application.}
+\newcommand{\currentevalquestion}{\defaultevalquestion}
+\newcommand{\setevalquestion}[1]{\gdef\currentevalquestion{#1}}
+
+% Usage: \experiment[Short Running Title]{number}{Full Title}
+\newcommand{\experiment}[3][]{%
+  \clearpage
+  \thispagestyle{plain}%
+  \setcounter{chapter}{#2}%
+  \addtocounter{chapter}{-1}%
+  \refstepcounter{chapter}%
+  \gdef\currentexpnum{#2}%
+  \gdef\currentexptitle{#3}%
+  \gdef\currentevalquestion{\defaultevalquestion}%
+  \addcontentsline{toc}{chapter}{Experiment #2:\hspace{0.6em}#3}%
+  \if\relax\detokenize{#1}\relax
+    \markboth{Experiment #2: #3}{}%
+  \else
+    \markboth{Experiment #2: #1}{}%
+  \fi
+  \begin{tcolorbox}[
+    enhanced,
+    colback=softbg,
+    colframe=azharblue!20,
+    boxrule=0.6pt,
+    borderline north={3pt}{0pt}{azharblue},
+    borderline south={1.2pt}{0pt}{bioteal},
+    arc=2pt,
+    left=12pt,
+    right=12pt,
+    top=10pt,
+    bottom=10pt,
+    before skip=0pt,
+    after skip=12pt
+  ]
+    {\setlength{\parskip}{0pt}%
+    {\sffamily\bfseries\footnotesize\color{white}%
+      \colorbox{bioteal}{\hspace{5pt}EXPERIMENT #2\hspace{5pt}}}%
+    \hfill
+    {\sffamily\footnotesize\color{mutedgray}\textbf{Biophysics Practical Manual}}\\[6pt]
+    {\sffamily\bfseries\Large\color{azharblue}#3\par}}
+  \end{tcolorbox}
+}
+
+% --- Hyperlinks (Loaded Last) -------------------------------------------------
+\usepackage[
+  colorlinks=true,
+  linkcolor=azharblue,
+  urlcolor=bioteal,
+  citecolor=bioteal,
+  bookmarksnumbered=true,
+  pdftitle={Experimental Biophysics -- Practical Laboratory Manual},
+  pdfauthor={Dr. Mahmoud Hassan and Dr. Amr Desouky},
+  pdfsubject={Al-Azhar University, Faculty of Science, Department of Physics, Biophysics Division}
+]{hyperref}

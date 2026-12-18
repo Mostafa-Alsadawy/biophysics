@@ -1,6 +1,8 @@
 % ==============================================================================
 % core/preamble.tex
 % Master Preamble for Al-Azhar University Practical Biophysics Lab Manual
+% LaTeX Architecture, Typesetting & TikZ Design: Mostafa El-Saadawy
+% (Teaching Assistant, Department of Physics, Al-Azhar University)
 % ==============================================================================
 
 % --- Encoding & Typography ----------------------------------------------------
@@ -261,6 +263,12 @@
   \end{tcolorbox}
 }
 
+% --- Internal Typesetting Signature -------------------------------------------
+\makeatletter
+\newcommand{\msd@typesetter}{Mostafa El-Saadawy -- Department of Physics, Al-Azhar University}
+\newcommand{\msd@edition}{Experimental Biophysics Manual (4th Year, 2026/2027)}
+\makeatother
+
 % --- Hyperlinks (Loaded Last) -------------------------------------------------
 \usepackage[
   colorlinks=true,
@@ -268,7 +276,9 @@
   urlcolor=bioteal,
   citecolor=bioteal,
   bookmarksnumbered=true,
-  pdftitle={Experimental Biophysics -- Practical Laboratory Manual},
+  pdftitle={Experimental Biophysics -- Fourth-Year Practical Laboratory Manual},
   pdfauthor={Dr. Mahmoud Hassan and Dr. Amr Desouky},
-  pdfsubject={Al-Azhar University, Faculty of Science, Department of Physics, Biophysics Division}
+  pdfsubject={Al-Azhar University, Faculty of Science, Department of Physics, Biophysics Division},
+  pdfcreator={LaTeX Typesetting and Graphic Design by Mostafa El-Saadawy (Al-Azhar University)},
+  pdfkeywords={Experimental Biophysics, Fourth-Year Undergraduate, Al-Azhar University, Typeset by Mostafa El-Saadawy}
 ]{hyperref}

@@ -19,12 +19,16 @@
   % --------------------------------------------------------------------------
   % 2. INSTITUTIONAL HEADER (x = 2.4 .. 19.6cm, y = 25.0 .. 28.0cm)
   % --------------------------------------------------------------------------
-  \node[anchor=north west, inner sep=0pt, text width=17.2cm, align=left]
+  \node[anchor=north west, inner sep=0pt, text width=14.2cm, align=left]
     at ($(SW)+(2.4cm, 28.0cm)$) {%
       {\fontsize{15}{18}\selectfont\sffamily\bfseries\color{azharblue}AL-AZHAR UNIVERSITY}\\[4pt]
       {\fontsize{11.5}{15}\selectfont\sffamily\bfseries\color{bioteal}Faculty of Science (Boys) -- Cairo}\\[3pt]
       {\fontsize{10.5}{14}\selectfont\sffamily\color{textdark}Department of Physics \textbar{} Biophysics Division}%
     };
+
+  \node[anchor=east, inner sep=0pt]
+    at ($(SW)+(19.6cm, 26.75cm)$)
+    {\includegraphics[height=2.4cm]{figures/alazhar_logo.png}};
 
   \draw[azharblue!35, line width=0.8pt]
     ($(SW)+(2.4cm, 25.1cm)$) -- ($(SW)+(19.6cm, 25.1cm)$);
@@ -53,7 +57,7 @@
   % --------------------------------------------------------------------------
   \node[anchor=center, inner sep=0pt]
     at ($(SW)+(11.0cm, 13.80cm)$)
-    {\includegraphics[width=13.2cm, trim=8bp 80bp 6bp 122bp, clip]{/home/m/Desktop/ITQAN/amrDesoky/figures/cover.jpeg}};
+    {\includegraphics[width=13.2cm, trim=8bp 80bp 6bp 122bp, clip]{figures/cover.jpeg}};
 
   % --------------------------------------------------------------------------
   % 5. AUTHORS SECTION (Clean Plain Typography on White Page, NO Card Boxes)

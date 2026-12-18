@@ -1,6 +1,7 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.12.9)  12 DEC 2026 20:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.8.29)  18 DEC 2026 15:22
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
 **main.tex
 (./main.tex
@@ -8,8 +9,8 @@ LaTeX2e <2022-11-01> patch level 1
 L3 programming layer <2023-02-22>
 (/usr/share/texlive/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2022/07/02 v1.4n Standard LaTeX document class
-(/usr/share/texlive/texmf-dist/tex/latex/base/bk11.clo
-File: bk11.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
+(/usr/share/texlive/texmf-dist/tex/latex/base/bk12.clo
+File: bk12.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count185
 \c@chapter=\count186
@@ -833,6 +834,9 @@ Package: titlesec 2021/07/05 v2.14 Sectioning titles
 \titlewidthlast=\dimen322
 \titlewidthfirst=\dimen323
 )
+(/usr/share/texlive/texmf-dist/tex/latex/needspace/needspace.sty
+Package: needspace 2010/09/12 v1.3d reserve vertical space
+)
 (/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2022/11/09 v4.1 Extensive control of page headers and footers
 
@@ -1031,15 +1035,15 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 * \textheight=702.78308pt
 * \oddsidemargin=-9.67403pt
 * \evensidemargin=-9.67403pt
-* \topmargin=-45.90039pt
-* \headheight=22.0pt
+* \topmargin=-47.90039pt
+* \headheight=24.0pt
 * \headsep=22.76228pt
-* \topskip=11.0pt
+* \topskip=12.0pt
 * \footskip=34.14322pt
-* \marginparwidth=53.0pt
+* \marginparwidth=38.0pt
 * \marginparsep=7.0pt
 * \columnsep=10.0pt
-* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
 * \hoffset=0.0pt
 * \voffset=0.0pt
 * \mag=1000
@@ -1108,52 +1112,65 @@ LaTeX Font Info:    Font shape `T1/phv/b/n' will be
 (Font)              scaled to size 10.92496pt on input line 25.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 9.97496pt on input line 26.
+<figures/alazhar_logo.png, id=320, 302.12875pt x 296.10625pt>
+File: figures/alazhar_logo.png Graphic file (type png)
+<use figures/alazhar_logo.png>
+Package pdftex.def Info: figures/alazhar_logo.png  used on input line 31.
+(pdftex.def)             Requested size: 69.67255pt x 68.28644pt.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 9.02496pt on input line 37.
+(Font)              scaled to size 9.02496pt on input line 41.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 9.02496pt on input line 37.
+(Font)              scaled to size 9.02496pt on input line 41.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 29.4499pt on input line 39.
+(Font)              scaled to size 29.4499pt on input line 43.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 29.4499pt on input line 39.
+(Font)              scaled to size 29.4499pt on input line 43.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 10.44997pt on input line 41.
-</home/m/Desktop/ITQAN/amrDesoky/figures/cover.jpeg, id=55, 422.0568pt x 562.74
-24pt>
-File: /home/m/Desktop/ITQAN/amrDesoky/figures/cover.jpeg Graphic file (type jpg
-)
-<use /home/m/Desktop/ITQAN/amrDesoky/figures/cover.jpeg>
-Package pdftex.def Info: /home/m/Desktop/ITQAN/amrDesoky/figures/cover.jpeg  us
-ed on input line 56.
+(Font)              scaled to size 10.44997pt on input line 45.
+<figures/cover.jpeg, id=322, 422.0568pt x 562.7424pt>
+File: figures/cover.jpeg Graphic file (type jpg)
+<use figures/cover.jpeg>
+Package pdftex.def Info: figures/cover.jpeg  used on input line 60.
 (pdftex.def)             Requested size: 375.57628pt x 331.37143pt.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 8.54997pt on input line 62.
+(Font)              scaled to size 9.49997pt on input line 66.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 8.54997pt on input line 62.
+(Font)              scaled to size 9.49997pt on input line 66.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 12.82495pt on input line 70.
+(Font)              scaled to size 12.82495pt on input line 74.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 12.82495pt on input line 70.
+(Font)              scaled to size 12.82495pt on input line 74.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 10.44997pt on input line 93.
+(Font)              scaled to size 10.44997pt on input line 97.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 8.54997pt on input line 98.
  [1
 
 
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
-st/fonts/enc/dvips/base/8r.enc} </home/m/Desktop/ITQAN/amrDesoky/figures/cover.
-jpeg>]
-Package hyperref Info: Option `pageanchor' set `true' on input line 104.
+st/fonts/enc/dvips/base/8r.enc} <./figures/alazhar_logo.png> <./figures/cover.j
+peg>]
+Package hyperref Info: Option `pageanchor' set `true' on input line 108.
 )
-(./frontmatter/acknowledgments.tex
+(./frontmatter/dedication.tex
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 10.40245pt on input line 10.
+(Font)              scaled to size 11.39996pt on input line 26.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 10.40245pt on input line 10.
+(Font)              scaled to size 11.39996pt on input line 26.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 16.41594pt on input line 10.
+(Font)              scaled to size 13.67995pt on input line 26.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 9.49997pt on input line 35.
+(Font)              scaled to size 16.41594pt on input line 29.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 10.40245pt on input line 30.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 10.40245pt on input line 30.
+) (./frontmatter/acknowledgments.tex [1
+
+{/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}]
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 19.70294pt on input line 10.
 
 (/usr/share/texlive/texmf-dist/tex/latex/lm/ot1lmr.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/lm/omllmm.fd)
@@ -1162,22 +1179,24 @@ LaTeX Font Info:    Font shape `T1/phv/b/n' will be
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)) [1
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)) [2
 
-{/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}]
+]
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 23.63593pt on input line 19.
- (build/main.toc)
+(Font)              scaled to size 23.63593pt on input line 20.
+
+(build/main.toc
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12> on input line 2.
+ [3
+
+
+] [4])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [2
-
-
-]
-(./experiments/exp01_viscosity/exp01.tex
-LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 13.67995pt on input line 6.
+ [5]
+(./experiments/exp01_chlorophyll_spectrum/exp01.tex
 LaTeX Font Info:    Trying to load font information for U+fontawesomefree0 on i
 nput line 9.
 
@@ -1192,36 +1211,33 @@ LaTeX Font Info:    Trying to load font information for U+fontawesomefree1 on i
 nput line 18.
 
 (/usr/share/texlive/texmf-dist/tex/latex/fontawesome5/ufontawesomefree1.fd)
-LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 11.39996pt on input line 30.
-LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 11.39996pt on input line 30.
-
 [1
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free0.enc}{/usr/
 share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texlive/texm
-f-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texlive/texmf-dist/fonts/en
-c/dvips/fontawesome5/fa5free1.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvip
-s/lm/lm-rm.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}
-]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 97.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 97.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 97.
+f-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dv
+ips/lm/lm-mathit.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/fontawesome
+5/fa5free1.enc}]
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 9.49997pt on input line 102.
+(Font)              scaled to size 13.67995pt on input line 29.
+
+Overfull \hbox (1.9267pt too wide) in paragraph at lines 40--42
+[]\T1/lmr/m/n/12 (-20) An elec-tro-mag-netic spec-trum re-veals in-for-ma-tion 
+not only about the ra-di-a-tion source (\T1/lmr/bx/n/12 (-20) emission
+ []
+
+[2{/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 7.59998pt on input line 112.
- [2{/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
-[3] (./templates/post_lab_report.tex [4] [5
+(Font)              scaled to size 7.59998pt on input line 78.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 96.
+ [3{/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}] [4]
+(./templates/post_lab_report.tex [5] [6
 
-] [6
+] [7
 
-]
+] [8]
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
 241.
 
@@ -1233,82 +1249,568 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 )
-(./templates/graph_paper.tex [7
+(./templates/graph_paper.tex [9
 
-])) (./experiments/exp02_template/exp02.tex
-[8
+])) (./experiments/exp02_microscopy_na/exp02.tex [10
+
+] [11
+
+]
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 5.69998pt on input line 94.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 4.74998pt on input line 94.
+ [12]
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 7.59998pt on input line 212.
+ [13] [14] (./templates/post_lab_report.tex [15] [16
+
+] [17
+
+]
+[18])) (./experiments/exp03_protein_sequence/exp03.tex [19
+
+] [20
 
 ]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
-9.
- (/usr/share/texlive/texmf-dist/tex/latex/lm/t1lmtt.fd
+8.
+
+(/usr/share/texlive/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [9
+ [21]
+<figures/exp03_protein_sequence/image6.png, id=598, 492.33937pt x 368.87813pt>
+File: figures/exp03_protein_sequence/image6.png Graphic file (type png)
+<use figures/exp03_protein_sequence/image6.png>
+Package pdftex.def Info: figures/exp03_protein_sequence/image6.png  used on inp
+ut line 77.
+(pdftex.def)             Requested size: 328.30305pt x 245.9763pt.
+ [22 <./figures/exp03_protein_sequence/image6.png>]
+<figures/exp03_protein_sequence/image7.jpeg, id=606, 206.7725pt x 136.51pt>
+File: figures/exp03_protein_sequence/image7.jpeg Graphic file (type jpg)
+<use figures/exp03_protein_sequence/image7.jpeg>
+Package pdftex.def Info: figures/exp03_protein_sequence/image7.jpeg  used on in
+put line 98.
+(pdftex.def)             Requested size: 221.99529pt x 146.56pt.
+<figures/exp03_protein_sequence/image8.jpeg, id=607, 171.5208pt x 207.174pt>
+File: figures/exp03_protein_sequence/image8.jpeg Graphic file (type jpg)
+<use figures/exp03_protein_sequence/image8.jpeg>
+Package pdftex.def Info: figures/exp03_protein_sequence/image8.jpeg  used on in
+put line 103.
+(pdftex.def)             Requested size: 128.00429pt x 154.61192pt.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 112.
+<figures/exp03_protein_sequence/image9.png, id=609, 509.65407pt x 238.64156pt>
+File: figures/exp03_protein_sequence/image9.png Graphic file (type png)
+<use figures/exp03_protein_sequence/image9.png>
+Package pdftex.def Info: figures/exp03_protein_sequence/image9.png  used on inp
+ut line 119.
+(pdftex.def)             Requested size: 415.65602pt x 194.62769pt.
+ [23 <./figures/exp03_protein_sequence/image7.jpeg> <./figures/exp03_protein_se
+quence/image8.jpeg>] [24 <./figures/exp03_protein_sequence/image9.png>]
+<figures/exp03_protein_sequence/image10.png, id=629, 438.8897pt x 315.42844pt>
+File: figures/exp03_protein_sequence/image10.png Graphic file (type png)
+<use figures/exp03_protein_sequence/image10.png>
+Package pdftex.def Info: figures/exp03_protein_sequence/image10.png  used on in
+put line 160.
+(pdftex.def)             Requested size: 342.25893pt x 245.98024pt.
+
+Overfull \hbox (0.92174pt too wide) in paragraph at lines 187--187
+ []|\T1/lmr/bx/n/10.95 (-20) Alignment 
+ []
+
+[25 <./figures/exp03_protein_sequence/image10.png>]
+(./templates/post_lab_report.tex [26] [27
+
+] [28
+
+] [29]))
+(./experiments/exp04_homology_modeling/exp04.tex [30
+
+] [31
+
+] [32]
+Overfull \hbox (9.62343pt too wide) in paragraph at lines 56--57
+[]\T1/lmr/m/n/12 (-20) Widely used ho-mol-ogy mod-el-ing suites in-clude \T1/lm
+r/bx/n/12 (-20) MOD-ELLER\T1/lmr/m/n/12 (-20) , \T1/lmr/bx/n/12 (-20) SWISS-MOD
+EL\T1/lmr/m/n/12 (-20) , \T1/lmr/bx/n/12 (-20) Schrödinger
+ []
+
+[33]
+<figures/exp04_homology_modeling/image11.png, id=686, 408.77719pt x 152.82094pt
+>
+File: figures/exp04_homology_modeling/image11.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image11.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image11.png  used on i
+nput line 76.
+(pdftex.def)             Requested size: 406.21259pt x 151.86214pt.
+<figures/exp04_homology_modeling/image12.png, id=687, 481.8pt x 100.87688pt>
+File: figures/exp04_homology_modeling/image12.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image12.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image12.png  used on i
+nput line 83.
+(pdftex.def)             Requested size: 415.64851pt x 87.0264pt.
+<figures/exp04_homology_modeling/image13.png, id=689, 469.755pt x 543.53062pt>
+File: figures/exp04_homology_modeling/image13.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image13.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image13.png  used on i
+nput line 95.
+(pdftex.def)             Requested size: 230.8199pt x 267.07045pt.
+<figures/exp04_homology_modeling/image14.png, id=692, 469.00218pt x 126.4725pt>
+
+File: figures/exp04_homology_modeling/image14.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image14.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image14.png  used on i
+nput line 109.
+(pdftex.def)             Requested size: 221.984pt x 59.86084pt.
+<figures/exp04_homology_modeling/image15.png, id=693, 588.69937pt x 456.95718pt
+>
+File: figures/exp04_homology_modeling/image15.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image15.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image15.png  used on i
+nput line 115.
+(pdftex.def)             Requested size: 236.15826pt x 183.30954pt.
+ [34 <./figures/exp04_homology_modeling/image11.png> <./figures/exp04_homology_
+modeling/image12.png>] [35 <./figures/exp04_homology_modeling/image13.png> <./f
+igures/exp04_homology_modeling/image14.png> <./figures/exp04_homology_modeling/
+image15.png>]
+<figures/exp04_homology_modeling/image16.png, id=719, 485.56406pt x 165.61874pt
+>
+File: figures/exp04_homology_modeling/image16.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image16.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image16.png  used on i
+nput line 132.
+(pdftex.def)             Requested size: 226.70367pt x 77.32527pt.
+<figures/exp04_homology_modeling/image17.png, id=720, 470.50781pt x 128.73094pt
+>
+File: figures/exp04_homology_modeling/image17.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image17.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image17.png  used on i
+nput line 138.
+(pdftex.def)             Requested size: 226.70988pt x 62.02782pt.
+<figures/exp04_homology_modeling/image18.png, id=721, 591.71063pt x 405.76593pt
+>
+File: figures/exp04_homology_modeling/image18.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image18.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image18.png  used on i
+nput line 146.
+(pdftex.def)             Requested size: 338.20853pt x 231.9267pt.
+<figures/exp04_homology_modeling/image19.png, id=725, 462.22687pt x 141.52875pt
+>
+File: figures/exp04_homology_modeling/image19.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image19.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image19.png  used on i
+nput line 161.
+(pdftex.def)             Requested size: 226.71179pt x 69.41663pt.
+<figures/exp04_homology_modeling/image20.png, id=726, 512.66531pt x 138.5175pt>
+
+File: figures/exp04_homology_modeling/image20.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image20.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image20.png  used on i
+nput line 167.
+(pdftex.def)             Requested size: 226.7077pt x 61.25435pt.
+<figures/exp04_homology_modeling/image21.png, id=727, 493.845pt x 295.1025pt>
+File: figures/exp04_homology_modeling/image21.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image21.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image21.png  used on i
+nput line 175.
+(pdftex.def)             Requested size: 364.58806pt x 217.86359pt.
+ [36 <./figures/exp04_homology_modeling/image16.png> <./figures/exp04_homology_
+modeling/image17.png> <./figures/exp04_homology_modeling/image18.png> <./figure
+s/exp04_homology_modeling/image19.png> <./figures/exp04_homology_modeling/image
+20.png>]
+<figures/exp04_homology_modeling/image22.png, id=746, 387.69844pt x 134.00063pt
+>
+File: figures/exp04_homology_modeling/image22.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image22.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image22.png  used on i
+nput line 190.
+(pdftex.def)             Requested size: 226.71097pt x 78.35834pt.
+<figures/exp04_homology_modeling/image23.png, id=747, 471.26062pt x 127.97812pt
+>
+File: figures/exp04_homology_modeling/image23.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image23.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image23.png  used on i
+nput line 196.
+(pdftex.def)             Requested size: 226.71307pt x 61.56744pt.
+<figures/exp04_homology_modeling/image24.png, id=748, 541.27219pt x 112.92188pt
+>
+File: figures/exp04_homology_modeling/image24.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image24.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image24.png  used on i
+nput line 204.
+(pdftex.def)             Requested size: 406.20091pt x 84.74287pt.
+<figures/exp04_homology_modeling/image25.png, id=749, 469.00218pt x 181.42781pt
+>
+File: figures/exp04_homology_modeling/image25.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image25.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image25.png  used on i
+nput line 211.
+(pdftex.def)             Requested size: 406.1894pt x 157.12944pt.
+ [37 <./figures/exp04_homology_modeling/image21.png> <./figures/exp04_homology_
+modeling/image22.png> <./figures/exp04_homology_modeling/image23.png> <./figure
+s/exp04_homology_modeling/image24.png>]
+<figures/exp04_homology_modeling/image26.png, id=768, 515.67656pt x 185.94469pt
+>
+File: figures/exp04_homology_modeling/image26.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image26.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image26.png  used on i
+nput line 226.
+(pdftex.def)             Requested size: 226.70953pt x 81.7478pt.
+<figures/exp04_homology_modeling/image27.png, id=769, 512.66531pt x 138.5175pt>
+
+File: figures/exp04_homology_modeling/image27.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image27.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image27.png  used on i
+nput line 232.
+(pdftex.def)             Requested size: 226.7077pt x 61.25435pt.
+<figures/exp04_homology_modeling/image28.png, id=770, 497.60907pt x 300.3722pt>
+
+File: figures/exp04_homology_modeling/image28.png Graphic file (type png)
+<use figures/exp04_homology_modeling/image28.png>
+Package pdftex.def Info: figures/exp04_homology_modeling/image28.png  used on i
+nput line 240.
+(pdftex.def)             Requested size: 360.92818pt x 217.86737pt.
+ [38 <./figures/exp04_homology_modeling/image25.png> <./figures/exp04_homology_
+modeling/image26.png> <./figures/exp04_homology_modeling/image27.png>]
+(./templates/post_lab_report.tex [39 <./figures/exp04_homology_modeling/image28
+.png>] [40
+
+] [41
+
+] [42])) (./experiments/exp05_protein_annotation/exp05.tex
+[43
+
+] [44
+
+] [45]
+Overfull \hbox (7.2389pt too wide) in paragraph at lines 66--67
+\T1/lmr/m/n/12 (-20) FASTA for-mat. Nav-i-gate to the Gene On-tol-ogy tools di-
+rec-tory ([][]$\T1/lmtt/m/n/12 http : / / www . geneontology .
+ []
+
+<figures/exp05_protein_annotation/image29.png, id=816, 519.44063pt x 351.56343p
+t>
+File: figures/exp05_protein_annotation/image29.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image29.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image29.png  used on 
+input line 71.
+(pdftex.def)             Requested size: 342.6575pt x 231.91455pt.
+<figures/exp05_protein_annotation/image30.png, id=819, 520.94624pt x 328.22626p
+t>
+File: figures/exp05_protein_annotation/image30.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image30.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image30.png  used on 
+input line 85.
+(pdftex.def)             Requested size: 226.70517pt x 142.83736pt.
+<figures/exp05_protein_annotation/image31.png, id=820, 526.96875pt x 325.96782p
+t>
+File: figures/exp05_protein_annotation/image31.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image31.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image31.png  used on 
+input line 91.
+(pdftex.def)             Requested size: 226.71275pt x 140.23802pt.
+[46 <./figures/exp05_protein_annotation/image29.png>]
+<figures/exp05_protein_annotation/image32.png, id=833, 510.40688pt x 436.63126p
+t>
+File: figures/exp05_protein_annotation/image32.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image32.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image32.png  used on 
+input line 104.
+(pdftex.def)             Requested size: 271.10625pt x 231.9198pt.
+<figures/exp05_protein_annotation/image33.png, id=834, 526.96875pt x 345.54094p
+t>
+File: figures/exp05_protein_annotation/image33.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image33.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image33.png  used on 
+input line 111.
+(pdftex.def)             Requested size: 289.39145pt x 189.7581pt.
+<figures/exp05_protein_annotation/image34.png, id=835, 521.69907pt x 202.50656p
+t>
+File: figures/exp05_protein_annotation/image34.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image34.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image34.png  used on 
+input line 118.
+(pdftex.def)             Requested size: 398.32631pt x 154.61726pt.
+<figures/exp05_protein_annotation/image35.png, id=838, 522.45187pt x 258.9675pt
+>
+File: figures/exp05_protein_annotation/image35.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image35.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image35.png  used on 
+input line 132.
+(pdftex.def)             Requested size: 226.71466pt x 112.37729pt.
+<figures/exp05_protein_annotation/image36.png, id=839, 522.45187pt x 298.11375p
+t>
+File: figures/exp05_protein_annotation/image36.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image36.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image36.png  used on 
+input line 138.
+(pdftex.def)             Requested size: 226.71466pt x 129.36456pt.
+ [47 <./figures/exp05_protein_annotation/image30.png> <./figures/exp05_protein_
+annotation/image31.png> <./figures/exp05_protein_annotation/image32.png>] [48 <
+./figures/exp05_protein_annotation/image33.png> <./figures/exp05_protein_annota
+tion/image34.png> <./figures/exp05_protein_annotation/image35.png> <./figures/e
+xp05_protein_annotation/image36.png>]
+<figures/exp05_protein_annotation/image37.png, id=857, 376.40625pt x 445.665pt>
+
+File: figures/exp05_protein_annotation/image37.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image37.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image37.png  used on 
+input line 153.
+(pdftex.def)             Requested size: 184.00417pt x 217.86093pt.
+<figures/exp05_protein_annotation/image38.png, id=858, 519.44063pt x 258.21469p
+t>
+File: figures/exp05_protein_annotation/image38.png Graphic file (type png)
+<use figures/exp05_protein_annotation/image38.png>
+Package pdftex.def Info: figures/exp05_protein_annotation/image38.png  used on 
+input line 159.
+(pdftex.def)             Requested size: 245.60344pt x 122.08981pt.
+ [49 <./figures/exp05_protein_annotation/image37.png> <./figures/exp05_protein_
+annotation/image38.png>] (./templates/post_lab_report.tex [50]
+[51
+
+] [52
+
+] [53])) (./experiments/exp06_molecular_docking/exp06.tex [54
+
+] [55
 
 ]
-(./templates/post_lab_report.tex [10] [11
+[56]
+<figures/exp06_molecular_docking/image39.png, id=905, 143.78719pt x 157.33781pt
+>
+File: figures/exp06_molecular_docking/image39.png Graphic file (type png)
+<use figures/exp06_molecular_docking/image39.png>
+Package pdftex.def Info: figures/exp06_molecular_docking/image39.png  used on i
+nput line 70.
+(pdftex.def)             Requested size: 141.3054pt x 154.62213pt.
+<figures/exp06_molecular_docking/image40.png, id=906, 264.23718pt x 166.37157pt
+>
+File: figures/exp06_molecular_docking/image40.png Graphic file (type png)
+<use figures/exp06_molecular_docking/image40.png>
+Package pdftex.def Info: figures/exp06_molecular_docking/image40.png  used on i
+nput line 75.
+(pdftex.def)             Requested size: 245.57675pt x 154.62239pt.
+ [57 <./figures/exp06_molecular_docking/image39.png> <./figures/exp06_molecular
+_docking/image40.png>]
+<figures/exp06_molecular_docking/image41.png, id=919, 446.41782pt x 237.88875pt
+>
+File: figures/exp06_molecular_docking/image41.png Graphic file (type png)
+<use figures/exp06_molecular_docking/image41.png>
+Package pdftex.def Info: figures/exp06_molecular_docking/image41.png  used on i
+nput line 121.
+(pdftex.def)             Requested size: 259.78079pt x 138.43292pt.
+<figures/exp06_molecular_docking/image42.png, id=920, 143.78719pt x 179.92218pt
+>
+File: figures/exp06_molecular_docking/image42.png Graphic file (type png)
+<use figures/exp06_molecular_docking/image42.png>
+Package pdftex.def Info: figures/exp06_molecular_docking/image42.png  used on i
+nput line 127.
+(pdftex.def)             Requested size: 140.4212pt x 175.71031pt.
+ [58]
+<figures/exp06_molecular_docking/image43.png, id=936, 423.08063pt x 411.78844pt
+>
+File: figures/exp06_molecular_docking/image43.png Graphic file (type png)
+<use figures/exp06_molecular_docking/image43.png>
+Package pdftex.def Info: figures/exp06_molecular_docking/image43.png  used on i
+nput line 144.
+(pdftex.def)             Requested size: 223.83786pt x 217.86354pt.
+<figures/exp06_molecular_docking/image44.png, id=937, 456.20438pt x 399.74344pt
+>
+File: figures/exp06_molecular_docking/image44.png Graphic file (type png)
+<use figures/exp06_molecular_docking/image44.png>
+Package pdftex.def Info: figures/exp06_molecular_docking/image44.png  used on i
+nput line 150.
+(pdftex.def)             Requested size: 226.7094pt x 198.6513pt.
+<figures/exp06_molecular_docking/image45.jpeg, id=941, 444.15938pt x 497.60907p
+t>
+File: figures/exp06_molecular_docking/image45.jpeg Graphic file (type jpg)
+<use figures/exp06_molecular_docking/image45.jpeg>
+Package pdftex.def Info: figures/exp06_molecular_docking/image45.jpeg  used on 
+input line 166.
+(pdftex.def)             Requested size: 200.74414pt x 224.90149pt.
+<figures/exp06_molecular_docking/image46.png, id=942, 448.67625pt x 522.45187pt
+>
+File: figures/exp06_molecular_docking/image46.png Graphic file (type png)
+<use figures/exp06_molecular_docking/image46.png>
+Package pdftex.def Info: figures/exp06_molecular_docking/image46.png  used on i
+nput line 172.
+(pdftex.def)             Requested size: 193.13925pt x 224.89705pt.
+<figures/exp06_molecular_docking/image47.png, id=943, 332.74312pt x 353.06906pt
+>
+File: figures/exp06_molecular_docking/image47.png Graphic file (type png)
+<use figures/exp06_molecular_docking/image47.png>
+Package pdftex.def Info: figures/exp06_molecular_docking/image47.png  used on i
+nput line 180.
+(pdftex.def)             Requested size: 218.5703pt x 231.92188pt.
+ [59 <./figures/exp06_molecular_docking/image41.png> <./figures/exp06_molecular
+_docking/image42.png> <./figures/exp06_molecular_docking/image43.png> <./figure
+s/exp06_molecular_docking/image44.png>] [60 <./figures/exp06_molecular_docking/
+image45.jpeg> <./figures/exp06_molecular_docking/image46.png> <./figures/exp06_
+molecular_docking/image47.png>]
+(./templates/post_lab_report.tex [61] [62
 
-] [12
+] [63
 
-])) [13
+] [64]))
+(./experiments/exp07_equipotential_lines/exp07.tex [65
+
+] [66
 
 ]
-(./backmatter/back_cover.tex
+<figures/exp07_equipotential/potential_landscape.png, id=990, 418.2024pt x 122.
+6181pt>
+File: figures/exp07_equipotential/potential_landscape.png Graphic file (type pn
+g)
+<use figures/exp07_equipotential/potential_landscape.png>
+Package pdftex.def Info: figures/exp07_equipotential/potential_landscape.png  u
+sed on input line 60.
+(pdftex.def)             Requested size: 406.20462pt x 119.1003pt.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 5.69998pt on input line 78.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 4.74998pt on input line 78.
+ [67] [68 <./figures/exp07_equipotential/potential_landscape.png>] [69]
+(./templates/post_lab_report.tex [70] [71
+
+] [72
+
+] [73])
+(./templates/graph_paper.tex [74
+
+]))
+(./experiments/exp08_ionization_chamber/exp08.tex [75
+
+] [76
+
+]
+<figures/exp08_ionization_chamber/image51.png, id=1057, 375.4025pt x 227.85126p
+t>
+File: figures/exp08_ionization_chamber/image51.png Graphic file (type png)
+<use figures/exp08_ionization_chamber/image51.png>
+Package pdftex.def Info: figures/exp08_ionization_chamber/image51.png  used on 
+input line 59.
+(pdftex.def)             Requested size: 289.47897pt x 175.6998pt.
+ [77]
+<figures/exp08_ionization_chamber/image52.png, id=1067, 409.53pt x 165.61874pt>
+
+File: figures/exp08_ionization_chamber/image52.png Graphic file (type png)
+<use figures/exp08_ionization_chamber/image52.png>
+Package pdftex.def Info: figures/exp08_ionization_chamber/image52.png  used on 
+input line 80.
+(pdftex.def)             Requested size: 264.51038pt x 106.9711pt.
+<figures/exp08_ionization_chamber/image53.png, id=1068, 144.54pt x 116.435pt>
+File: figures/exp08_ionization_chamber/image53.png Graphic file (type png)
+<use figures/exp08_ionization_chamber/image53.png>
+Package pdftex.def Info: figures/exp08_ionization_chamber/image53.png  used on 
+input line 85.
+(pdftex.def)             Requested size: 188.93413pt x 152.19695pt.
+ [78 <./figures/exp08_ionization_chamber/image51.png>]
+<figures/exp08_ionization_chamber/image54.png, id=1078, 166.221pt x 203.013pt>
+File: figures/exp08_ionization_chamber/image54.png Graphic file (type png)
+<use figures/exp08_ionization_chamber/image54.png>
+Package pdftex.def Info: figures/exp08_ionization_chamber/image54.png  used on 
+input line 102.
+(pdftex.def)             Requested size: 155.3727pt x 189.7635pt.
+ [79 <./figures/exp08_ionization_chamber/image52.png> <./figures/exp08_ionizati
+on_chamber/image53.png> <./figures/exp08_ionization_chamber/image54.png>] [80] 
+(./templates/post_lab_report.tex
+[81] [82
+
+] [83
+
+] [84])) (./experiments/exp09_pdd_film/exp09.tex [85
+
+] [86
+
+]
+<figures/exp09_pdd/pdd_let_curves.png, id=1129, 320.1561pt x 177.3024pt>
+File: figures/exp09_pdd/pdd_let_curves.png Graphic file (type png)
+<use figures/exp09_pdd/pdd_let_curves.png>
+Package pdftex.def Info: figures/exp09_pdd/pdd_let_curves.png  used on input li
+ne 37.
+(pdftex.def)             Requested size: 380.7169pt x 210.84094pt.
+
+[87 <./figures/exp09_pdd/pdd_let_curves.png>]
+<figures/exp09_pdd/sensitometric_curve.png, id=1137, 258.2448pt x 201.3924pt>
+File: figures/exp09_pdd/sensitometric_curve.png Graphic file (type png)
+<use figures/exp09_pdd/sensitometric_curve.png>
+Package pdftex.def Info: figures/exp09_pdd/sensitometric_curve.png  used on inp
+ut line 63.
+(pdftex.def)             Requested size: 252.32947pt x 196.77931pt.
+ [88 <./figures/exp09_pdd/sensitometric_curve.png>] [89] [90] (./templates/post
+_lab_report.tex [91] [92
+
+] [93
+
+]
+[94]) (./templates/graph_paper.tex [95
+
+])) [96
+
+] (./backmatter/back_cover.tex
 Package hyperref Info: Option `pageanchor' set `false' on input line 7.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 15.19995pt on input line 43.
+(Font)              scaled to size 15.19995pt on input line 44.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 15.19995pt on input line 43.
+(Font)              scaled to size 15.19995pt on input line 44.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 11.87495pt on input line 63.
+(Font)              scaled to size 11.87495pt on input line 64.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 11.87495pt on input line 63.
+(Font)              scaled to size 11.87495pt on input line 64.
 LaTeX Font Info:    Trying to load font information for U+fontawesomefree2 on i
-nput line 64.
+nput line 65.
 
 (/usr/share/texlive/texmf-dist/tex/latex/fontawesome5/ufontawesomefree2.fd)
-[14
+[97
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free2.enc}]
-Package hyperref Info: Option `pageanchor' set `true' on input line 93.
+Package hyperref Info: Option `pageanchor' set `true' on input line 95.
 )
 (build/main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 1F3871E2A5B8818041B8F331B41C219C;2662.
+(rerunfilecheck)             Checksum: 50DFA4559998F7AFD94A29E14B37B69B;20775.
  ) 
 Here is how much of TeX's memory you used:
- 38560 strings out of 476034
- 809047 string characters out of 5792864
- 1875388 words of memory out of 6000000
- 57866 multiletter control sequences out of 15000+600000
- 713164 words of font info for 371 fonts, out of 8000000 for 9000
+ 40270 strings out of 476034
+ 844488 string characters out of 5792864
+ 1879388 words of memory out of 6000000
+ 58756 multiletter control sequences out of 15000+600000
+ 806677 words of font info for 625 fonts, out of 8000000 for 9000
  1137 hyphenation exceptions out of 8191
- 89i,14n,89p,1193b,1118s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,16n,91p,1193b,1271s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/fontawesome5/FontAwesome5Fr
 ee-Solid.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></
-usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/public/lm/lmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
-lic/lm/lmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmmi8.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/share/tex
-live/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/share/texlive/texmf-dist/f
-onts/type1/public/lm/lmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
-/lm/lmri10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmss10.pfb>
-</usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/share/tex
-live/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/public/lm/lmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
-/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uh
-vr8a.pfb>
-Output written on build/main.pdf (17 pages, 1766552 bytes).
+usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/lm/lmbxi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/lm/lmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmmi10.pf
+b></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmmi12.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/lm/lmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/lm/lmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr6.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/lm/lmri12.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/lm/lmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmss8.pf
+b></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/public/lm/lmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/lm/lmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtk1
+0.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/urw/helvetic/uhvr8a.pfb>
+Output written on build/main.pdf (103 pages, 6850531 bytes).
 PDF statistics:
- 303 PDF objects out of 1000 (max. 8388607)
- 241 compressed objects within 3 object streams
- 60 named destinations out of 1000 (max. 500000)
- 165496 words of extra memory for PDF output out of 184870 (max. 10000000)
+ 1426 PDF objects out of 1440 (max. 8388607)
+ 1182 compressed objects within 12 object streams
+ 374 named destinations out of 1000 (max. 500000)
+ 218504 words of extra memory for PDF output out of 221844 (max. 10000000)
 

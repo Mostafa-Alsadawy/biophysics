@@ -1,0 +1,183 @@
+% ==============================================================================
+% experiments/exp01_chlorophyll_spectrum/exp01.tex
+% Experiment 1: Discovering the Absorption Spectrum of Chlorophyll and Visible Dyes
+% ==============================================================================
+
+\experiment[Chlorophyll Absorption Spectrum]{1}{Discovering the Absorption Spectrum of Chlorophyll and Visible Dyes}
+
+\begin{objectivesbox}
+  \begin{itemize}
+    \item Understand the physical relationship between photon wavelength, frequency, energy, and perceived color in the visible electromagnetic spectrum (\qtyrange{380}{720}{\nano\meter}).
+    \item Explain the quantized electronic, vibrational, and rotational transitions responsible for molecular absorption and emission spectra.
+    \item Measure the transmitted intensity and absorption spectrum of chlorophyll and visible-light dye solutions across the visible range using a spectrophotometer.
+    \item Identify characteristic absorption peaks ($\lambda_{\max}$) and relate absorbed wavelengths to the transmitted color of biological pigments.
+  \end{itemize}
+\end{objectivesbox}
+
+\begin{biorelevance}
+  Spectrophotometry is one of the most widely used analytical techniques in molecular biophysics, biochemistry, and clinical diagnostics. Photosynthetic pigments such as chlorophyll $a$ and chlorophyll $b$ strongly absorb blue (\qtyrange{400}{470}{\nano\meter}) and red (\qtyrange{630}{680}{\nano\meter}) photons while reflecting and transmitting green light (\qtyrange{500}{570}{\nano\meter}), driving light-harvesting electron transport in plants and algae. Similarly, clinical spectrophotometers quantify hemoglobin oxygenation (pulse oximetry), serum bilirubin, nucleic acids (\qty{260}{\nano\meter}), and proteins (\qty{280}{\nano\meter}) based on Beer--Lambert light attenuation.
+\end{biorelevance}
+
+\begin{safetybox}
+  \begin{itemize}
+    \item \textbf{Optical Care:} Handle quartz and glass cuvettes only by their frosted sides; never touch the clear optical faces with bare fingers, and wipe them gently with lint-free lens tissue before insertion.
+    \item \textbf{Instrument Protection:} Ensure cuvette exteriors are completely dry and free of droplets before placing them into the spectrophotometer sample holder to prevent internal corrosion or electrical shorts.
+    \item \textbf{Chemical Hygiene:} Wear laboratory gloves and eye protection when preparing chlorophyll extracts or concentrated dye solutions; avoid spills near optical benches.
+  \end{itemize}
+\end{safetybox}
+
+\section{Theoretical Background}
+
+The investigation of electromagnetic spectra is known as \textbf{spectroscopy} or \textbf{spectrophotometry}. Spectrum analysis enables the identification of chemical elements or compounds by examining characteristic lines or bands in their emission or absorption spectra. A spectrum represents the distribution of electromagnetic radiation as a function of photon energy $E$, frequency $\nu$, or wavelength $\lambda$:
+\begin{equation}
+  E = h\nu = \frac{hc}{\lambda}
+  \label{eq:photon_energy}
+\end{equation}
+where $h$ is Planck's constant and $c$ is the speed of light in vacuum.
+
+In physics and biophysics, spectroscopic methods encompass both structural analysis of atoms, molecules, and nuclei and the study of their interactions with emitted, absorbed, or scattered radiation. The foundation of spectral analysis lies in the \textbf{Bohr model} and quantum mechanics: electrons in atoms and molecules occupy discrete, quantized energy states. An electron cannot emit or absorb an amount of energy smaller than the difference between two permissible energy levels, producing characteristic line or band spectra that serve as a chemical fingerprint of the sample.
+
+An electromagnetic spectrum reveals information not only about the radiation source (\textbf{emission spectrum}), but also about the intervening medium (\textbf{absorption spectrum}):
+\begin{itemize}
+  \item \textbf{Emission Spectra:} Emitted by excited atoms, molecules, or nuclei returning to lower energy states. Depending on the physical state of the emitter, emission spectra appear as \emph{line spectra} (monatomic gases and vapors), \emph{band spectra} (molecular gases and vapors), or \emph{continuous spectra} (incandescent solids and liquids).
+  \item \textbf{Absorption Spectra:} Formed when continuous broadband radiation passes through a medium. Atoms or molecules absorb photons whose energies match transitions between permissible energy levels and subsequently re-emit radiation spontaneously (within an excitation lifetime of $\sim \qtyrange{e-12}{e-8}{\second}$) isotropically in all directions. Consequently, a pronounced drop in transmitted intensity appears along the incident beam direction at characteristic wavelengths.
+\end{itemize}
+
+\subsection{Classification of Spectroscopy}
+
+Spectroscopy spans electromagnetic wavelengths from \qty{e-12}{\meter} to \qty{e3}{\meter} and is categorized by spectral region:
+\begin{itemize}
+  \item \textbf{Gamma-ray spectroscopy:} Probes intranuclear energy transitions.
+  \item \textbf{X-ray spectroscopy:} Probes inner-shell electronic transitions in atoms.
+  \item \textbf{UV--visible spectroscopy:} Determines valence electronic and molecular energy level structures.
+  \item \textbf{Infrared (IR) spectroscopy:} Analyzes vibrational and rotational modes to determine molecular structure and functional groups.
+\end{itemize}
+
+Depending on the target system, we distinguish \textbf{atomic spectroscopy} (producing sharp line spectra from atomic/ionic electronic transitions) and \textbf{molecular spectroscopy} (producing broad band spectra). Because molecules undergo internal nuclear vibrations and whole-molecule rotations in addition to electronic motion, the total photon energy exchanged during a molecular transition is:
+\begin{equation}
+  \Delta E = \Delta E_{\text{elec}} + \Delta E_{\text{vib}} + \Delta E_{\text{rot}}
+  \label{eq:molecular_energy}
+\end{equation}
+where $\Delta E_{\text{elec}}$ is the change in electronic energy, $\Delta E_{\text{vib}}$ is the change in vibrational (oscillatory) energy, and $\Delta E_{\text{rot}}$ is the change in rotational energy. Because $\Delta E_{\text{elec}} \gg \Delta E_{\text{vib}} \gg \Delta E_{\text{rot}}$, each electronic transition is accompanied by fine vibrational and rotational sub-bands:
+\begin{enumerate}
+  \item \textbf{Pure rotational line spectrum} ($\Delta E_{\text{elec}} = 0$, $\Delta E_{\text{vib}} = 0$, $\Delta E_{\text{rot}} \neq 0$): lies in the far-infrared and microwave regions.
+  \item \textbf{Vibrational--rotational band spectrum} ($\Delta E_{\text{elec}} = 0$, $\Delta E_{\text{vib}} \neq 0$, $\Delta E_{\text{rot}} \neq 0$): lies in the near-infrared region.
+  \item \textbf{Electronic--vibrational--rotational band spectrum} ($\Delta E_{\text{elec}} \neq 0$, $\Delta E_{\text{vib}} \neq 0$, $\Delta E_{\text{rot}} \neq 0$): lies in the ultraviolet (UV) and visible regions.
+\end{enumerate}
+
+\subsection{Visible Light, Color, and Spectrophotometry}
+
+Visible light occupies a narrow electromagnetic band from approximately \qty{380}{\nano\meter} (violet) to \qty{720}{\nano\meter} (red), encompassing the seven spectral colors perceived by the human eye (violet, indigo, blue, green, yellow, orange, red). When white light passes through a dye or chlorophyll solution, specific wavelengths are selectively absorbed by molecular chromophores; the perceived color of the solution corresponds to the wavelengths that are transmitted or reflected rather than absorbed.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.92, >=stealth,
+    block/.style={draw=azharblue, fill=softbg, rounded corners=2pt, line width=0.9pt,
+                  minimum height=1.05cm, align=center, font=\sffamily\scriptsize\color{textdark}}]
+    % Components
+    \node[block, minimum width=1.65cm] (src) at (0, 0) {Light\\Source};
+    \node[draw=azharblue, fill=azharblue!15, minimum width=0.18cm, minimum height=1.2cm] (slit1) at (1.55, 0) {};
+    \node[font=\sffamily\scriptsize\color{mutedgray}, above=3pt of slit1] {Slit 1};
+
+    % Prism / Monochromator
+    \node[draw=bioteal, fill=bioteal!12, regular polygon, regular polygon sides=3,
+          minimum size=1.35cm, line width=1pt] (prism) at (3.0, 0) {};
+    \node[font=\sffamily\scriptsize\color{bioteal!80!black}, below=4pt of prism, align=center] {Mono-\\chromator};
+
+    \node[draw=azharblue, fill=azharblue!15, minimum width=0.18cm, minimum height=1.2cm] (slit2) at (4.45, 0) {};
+    \node[font=\sffamily\scriptsize\color{mutedgray}, above=3pt of slit2] {Exit Slit};
+
+    % Cuvette
+    \node[draw=bioteal!80!black, fill=bioteal!18, minimum width=0.95cm, minimum height=1.35cm, line width=1pt] (cuv) at (6.4, 0) {};
+    \node[font=\sffamily\scriptsize\color{textdark}, below=4pt of cuv, align=center] {Sample\\Cuvette};
+
+    % Detector & Readout
+    \node[block, minimum width=1.75cm] (det) at (8.9, 0) {Photo-\\detector};
+    \node[block, fill=azharblue!8, minimum width=1.85cm] (read) at (11.55, 0) {Display /\\Readout ($I, A$)};
+
+    % Beam arrows
+    \draw[->, warnred!80, line width=1.1pt] (src.east) -- (slit1.west);
+    \draw[->, warnred!80, line width=1.1pt] (slit1.east) -- (prism.west);
+    \draw[->, bioteal, line width=1.1pt] (prism.east) -- (slit2.west);
+    \draw[->, bioteal, line width=1.1pt] (slit2.east) -- (cuv.west)
+      node[midway, above, font=\sffamily\scriptsize\color{azharblue}] {$I_0(\lambda)$};
+    \draw[->, bioteal!60!azharblue, line width=1.1pt] (cuv.east) -- (det.west)
+      node[midway, above, font=\sffamily\scriptsize\color{azharblue}] {$I(\lambda)$};
+    \draw[->, azharblue, line width=0.9pt] (det.east) -- (read.west);
+  \end{tikzpicture}
+  \caption{Schematic block diagram of a single-beam visible spectrophotometer measuring incident ($I_0$) and transmitted ($I$) light intensity as a function of wavelength $\lambda$.}
+  \label{fig:spectrophotometer}
+\end{figure}
+
+In a spectrophotometer (Figure~\ref{fig:spectrophotometer}), a monochromator isolates a narrow wavelength band $\lambda$ with incident intensity $I_0(\lambda)$, which passes through the sample cuvette of path length $l$ to yield transmitted intensity $I(\lambda)$. Transmittance $T$ and absorbance (optical density) $A$ are given by:
+\begin{equation}
+  T = \frac{I}{I_0}, \qquad A = -\log_{10}(T) = \log_{10}\!\left(\frac{I_0}{I}\right)
+  \label{eq:absorbance_def}
+\end{equation}
+
+\section{Apparatus \& Materials}
+\begin{itemize}
+  \item UV--Visible spectrophotometer (\qtyrange{380}{720}{\nano\meter} operating range).
+  \item Matched optical cuvettes (minimum four: one blank and three sample cuvettes).
+  \item Chlorophyll extract solution and visible-light dye solutions spanning blue to red.
+  \item Micropipette or graduated dropper (\qtyrange{1}{3}{\milli\liter}) and lint-free lens tissue.
+\end{itemize}
+
+\section{Experimental Procedure}
+\begin{enumerate}
+  \item \textbf{Instrument Warm-Up \& Blank Preparation:} Power on the spectrophotometer and allow the lamp to stabilize for \qty{10}{\minute}. Fill one clean cuvette with \qty{1}{\milli\liter}--\qty{2}{\milli\liter} of pure solvent (blank reference) and fill three separate cuvettes with equal volumes of the chlorophyll extract and test dyes (from blue to red).
+  \item \textbf{Baseline Zeroing:} Set the initial wavelength (e.g., \qty{400}{\nano\meter}), insert the blank cuvette, and calibrate the instrument to \qty{100}{\percent} transmittance ($A = 0$) to record the reference intensity $I_0$.
+  \item \textbf{Wavelength Scan:} Replace the blank with the chlorophyll cuvette and record the transmitted intensity $I$ (and/or absorbance $A$) at \qty{20}{\nano\meter} intervals from \qty{400}{\nano\meter} to \qty{700}{\nano\meter}. Re-zero with the blank at each wavelength step.
+  \item \textbf{Visible Dye Measurements:} Repeat Step~3 for each visible dye solution across the same wavelength range.
+  \item \textbf{Graphical Analysis:} Plot transmitted intensity $I$ (or absorbance $A$) versus wavelength $\lambda$ (\unit{\nano\meter}) for each solution on the attached millimeter graph sheet.
+  \item \textbf{Peak Identification:} Determine the wavelength(s) of maximum absorption ($\lambda_{\max}$) and minimum transmission for chlorophyll and each dye, and compare them with their observed colors.
+\end{enumerate}
+
+\needspace{12cm}
+\section{Data \& Observations}
+
+\begin{table}[H]
+  \centering
+  \caption{Transmitted intensity / absorbance measurements across the visible spectrum.}
+  \label{tab:chlorophyll_data}
+  \renewcommand{\arraystretch}{1.35}%
+  \begin{tabularx}{\linewidth}{@{} c *{4}{>{\centering\arraybackslash}X} @{}}
+    \toprule
+    \textbf{Wavelength $\lambda$ \mbox{\footnotesize (\unit{\nano\meter})}} &
+    \textbf{Blank $I_0$} &
+    \textbf{Chlorophyll \mbox{\footnotesize ($I$ / $A$)}} &
+    \textbf{Blue Dye \mbox{\footnotesize ($I$ / $A$)}} &
+    \textbf{Red Dye \mbox{\footnotesize ($I$ / $A$)}} \\
+    \midrule
+    400 & & & & \\ \hline
+    420 & & & & \\ \hline
+    440 & & & & \\ \hline
+    460 & & & & \\ \hline
+    480 & & & & \\ \hline
+    500 & & & & \\ \hline
+    520 & & & & \\ \hline
+    540 & & & & \\ \hline
+    560 & & & & \\ \hline
+    580 & & & & \\ \hline
+    600 & & & & \\ \hline
+    620 & & & & \\ \hline
+    640 & & & & \\ \hline
+    660 & & & & \\ \hline
+    680 & & & & \\ \hline
+    700 & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Discussion \& Review Questions}
+\begin{enumerate}
+  \item Explain why chlorophyll appears green to the human eye in terms of its measured absorption peaks in the blue and red regions of the visible spectrum.
+  \item Why do molecular spectra appear as broad absorption bands rather than sharp atomic lines? Explain using $\Delta E = \Delta E_{\text{elec}} + \Delta E_{\text{vib}} + \Delta E_{\text{rot}}$.
+  \item Why is it necessary to re-calibrate (zero) the spectrophotometer with the blank cuvette whenever the wavelength $\lambda$ is changed?
+  \item If a red dye strongly absorbs light around \qty{500}{\nano\meter}, what happens to its transmitted intensity $I(\lambda)$ at \qty{500}{\nano\meter} versus \qty{650}{\nano\meter}?
+\end{enumerate}
+
+% --- Post-Lab Study & Evaluation Sheet + Graph Paper --------------------------
+\setevalquestion{Sketch the expected absorption spectrum of chlorophyll between \qty{400}{\nano\meter} and \qty{700}{\nano\meter}, label its two primary absorption bands, and explain why molecular electronic transitions in the visible region appear as broad bands rather than sharp lines.}
+\input{templates/post_lab_report.tex}
+\input{templates/graph_paper.tex}

@@ -1,0 +1,162 @@
+% ==============================================================================
+% experiments/exp08_ionization_chamber/exp08.tex
+% Experiment 8: Structure and Operating Principles of Ionization Chambers
+% ==============================================================================
+
+\experiment[Ionization Chambers]{8}{Structure and Operating Principles of Ionization Chambers in Radiation Dosimetry}
+
+\begin{objectivesbox}
+  \begin{itemize}
+    \item Understand the physical construction and charge-collection mechanism of gas-filled ionization chambers used in radiotherapy and diagnostic radiology.
+    \item Identify the roles of the outer conductive wall, central collecting electrode, insulator, polarizing voltage, and guard electrode in minimizing leakage currents and preserving electric field uniformity.
+    \item Explain the operating principle of high-gain negative-feedback electrometers in both rate mode ($V = I_i R_f$) and charge-integration mode ($V = Q / C_f$).
+    \item Compare cylindrical (Farmer-type thimble) and parallel-plate (plane-parallel) ionization chambers and their clinical calibration applications under IAEA TRS-381 and TRS-398 protocols.
+  \end{itemize}
+\end{objectivesbox}
+
+\begin{biorelevance}
+  Accurate radiation dosimetry is critical to cancer radiotherapy: a \qty{5}{\percent} error in delivered tumor dose can significantly reduce local tumor control or cause severe normal-tissue toxicity. Ionization chambers serve as the gold-standard reference dosimeters in medical physics for calibrating linear accelerators (LINACs) and Cobalt-60 (\textsuperscript{60}Co) teletherapy beams, ensuring safe and traceable dose delivery to patients worldwide.
+\end{biorelevance}
+
+\begin{safetybox}
+  \begin{itemize}
+    \item \textbf{High Polarizing Voltage:} Ionization chambers operate under polarizing biases typically between \qty{100}{\volt} and \qty{500}{\volt}; verify electrometer high-voltage settings before connecting or disconnecting triaxial cables.
+    \item \textbf{Delicate Chamber Walls:} Never drop, compress, or touch the thin graphite/plastic entrance window of a parallel-plate chamber or the thimble tip of a Farmer chamber, as mechanical deformation alters the sensitive air volume.
+    \item \textbf{Moisture \& Cable Integrity:} Keep triaxial connectors clean, dry, and capped when unused to avoid moisture-induced leakage currents.
+  \end{itemize}
+\end{safetybox}
+
+\section{Theoretical Background}
+
+\textbf{Ionization chambers} are fundamental radiation detectors used in both \textbf{radiotherapy} and \textbf{diagnostic radiology} for the precise quantification of absorbed radiation dose. When dosimetric measurements are conducted under standardized reference geometries and conditions, the procedure is known as \textbf{beam calibration}. Although chambers vary in geometry and sensitive volume according to clinical needs, they share a common physical architecture and operating principle.
+
+\subsection{Structural Features and Functionality}
+
+An ionization chamber consists of a \textbf{gas-filled cavity} (commonly ambient air) enclosed by a \textbf{conductive outer wall} and containing a \textbf{central collecting electrode}. The outer wall and collecting electrode are electrically isolated by a high-grade \textbf{insulating material} (such as PTFE or PTCFE) to minimize dark leakage current when a \textbf{polarizing voltage} is applied across the cavity. Ionizing radiation entering the cavity generates electron--ion pairs in the gas, which drift toward the electrodes under the applied electric field and produce a measurable ionization current or collected charge.
+
+To improve stability and precision, modern chambers incorporate a \textbf{guard electrode} situated between the high-voltage polarizing electrode and the collecting electrode. The guard electrode serves two vital functions:
+\begin{enumerate}
+  \item It intercepts stray surface or insulator leakage currents and shunts them directly to ground, preventing them from contaminating the collecting electrode signal.
+  \item It shapes the electric field lines near the edges of the sensitive volume, maintaining \textbf{electric field uniformity} and accurate charge collection efficiency.
+\end{enumerate}
+
+\subsection{Environmental Corrections and Electrometer Readout}
+
+For open-air (unsealed) ionization chambers, the mass of air inside the fixed cavity volume varies with ambient temperature $T$ (\unit{\celsius}) and atmospheric pressure $P$ (\unit{\kilo\pascal} or \unit{\milli\meter Hg}). Measured readings must therefore be normalized to reference conditions ($T_0 = \qty{20}{\celsius}$, $P_0 = \qty{101.325}{\kilo\pascal}$) using the temperature--pressure correction factor $k_{TP}$:
+\begin{equation}
+  k_{TP} = \left(\frac{273.2 + T}{273.2 + T_0}\right)\left(\frac{P_0}{P}\right)
+  \label{eq:ktp_correction}
+\end{equation}
+
+Because ionization currents are extremely small ($\le \qty{e-9}{\ampere}$), the chamber is coupled to a precision \textbf{electrometer}---a high-gain, negative-feedback operational amplifier configured with either a precision feedback resistor $R_f$ or a low-leakage feedback capacitor $C_f$ (Figure~\ref{fig:electrometer_diagram}):
+\begin{itemize}
+  \item \textbf{Rate Mode (Current Measurement):} $V = I_i R_f$, proportional to instantaneous dose rate.
+  \item \textbf{Integrated Mode (Charge Measurement):} $V = \dfrac{I_i t}{C_f} = \dfrac{Q}{C_f}$, proportional to total accumulated dose.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\linewidth, height=0.25\textheight, keepaspectratio]{figures/exp08_ionization_chamber/image51.png}
+  \caption{Schematic diagram of a negative-feedback operational-amplifier electrometer operating in rate mode ($R_f$) or charge-integration mode ($C_f$).}
+  \label{fig:electrometer_diagram}
+\end{figure}
+
+\subsection{Types of Ionization Chambers in Radiotherapy Dosimetry}
+
+\subsubsection{Cylindrical (Thimble-Type) Ionization Chambers}
+The \textbf{Farmer-type cylindrical chamber}, originally designed by Farmer and manufactured by Baldwin, is the most widely used reference chamber in external-beam clinical dosimetry (Figure~\ref{fig:farmer_chamber}). It has a nominal sensitive volume of approximately \qty{0.6}{\centi\meter\cubed} and a thimble-shaped outer shell. Key physical specifications include:
+\begin{itemize}
+  \item Active cavity volumes typically ranging from \qtyrange{0.1}{1.0}{\centi\meter\cubed};
+  \item Internal cavity lengths up to \qty{25}{\milli\meter} and internal diameters no greater than \qty{7}{\milli\meter};
+  \item Low-$Z$ wall materials (such as tissue-equivalent plastic or air-equivalent polymers like graphite and PMMA) with wall thicknesses under \qty{0.1}{\gram\per\centi\meter\squared} to minimize radiation beam perturbation;
+  \item A slender central collecting electrode (commonly aluminum) approximately \qty{1}{\milli\meter} in diameter.
+\end{itemize}
+For free-in-air calibration of \textsuperscript{60}Co $\gamma$-ray beams, a removable \textbf{buildup cap} ($\sim \qty{0.5}{\gram\per\centi\meter\squared}$) is slipped over the thimble to establish charged-particle (electronic) equilibrium.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.56\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp08_ionization_chamber/image52.png}
+    \par\vspace{3pt}{\sffamily\scriptsize (a) Longitudinal cross-section of a Farmer thimble chamber}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.40\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp08_ionization_chamber/image53.png}
+    \par\vspace{3pt}{\sffamily\scriptsize (b) Air-shell and cavity geometry}
+  \end{minipage}
+  \caption{Construction details of a cylindrical Farmer-type ionization chamber.}
+  \label{fig:farmer_chamber}
+\end{figure}
+
+\subsubsection{Parallel-Plate (Plane-Parallel) Ionization Chambers}
+A \textbf{parallel-plate ionization chamber} consists of two flat, closely spaced opposing electrodes: a thin front entrance window acting as the polarizing electrode, and a rear \textbf{collecting electrode} fabricated from graphite-coated plastic (e.g., Perspex or polystyrene), surrounded by a wide coplanar \textbf{guard ring} (Figure~\ref{fig:parallel_plate_chamber}). Because of its minimal plate separation along the beam axis, this geometry provides high spatial depth resolution and is ideally suited for:
+\begin{itemize}
+  \item Electron-beam dosimetry at energies below \qty{10}{\mega\electronvolt};
+  \item Surface-dose and buildup-region measurements in megavoltage photon beams.
+\end{itemize}
+However, parallel-plate chambers with insufficient guard-ring width may require significant fluence perturbation corrections. Detailed calibration procedures for both chamber designs are standardized in IAEA protocols \textbf{TRS-381} and \textbf{TRS-398}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.50\linewidth, height=0.27\textheight, keepaspectratio]{figures/exp08_ionization_chamber/image54.png}
+  \caption{Schematic cross-section and top view of a parallel-plate ionization chamber showing the thin entrance window, collecting electrode, and surrounding guard ring.}
+  \label{fig:parallel_plate_chamber}
+\end{figure}
+
+\section{Apparatus \& Materials}
+\begin{itemize}
+  \item Reference ionization chamber models/assemblies (cylindrical Farmer-type thimble chamber with \textsuperscript{60}Co buildup cap, and parallel-plate chamber).
+  \item Clinical electrometer unit (or schematic circuit board demonstrating $R_f$ and $C_f$ feedback paths) with triaxial connecting cable.
+  \item Laboratory thermometer ($\pm \qty{0.1}{\celsius}$) and barometer for ambient $T$ and $P$ verification.
+\end{itemize}
+
+\section{Experimental Procedure}
+\begin{enumerate}
+  \item \textbf{Component Identification (Farmer Chamber):} Inspect the cylindrical Farmer chamber assembly and trace the conductive outer thimble wall, central aluminum collecting electrode, PTCFE insulator, and guard electrode path. Record its nominal active volume, length, diameter, and wall material.
+  \item \textbf{Buildup Cap Inspection:} Examine the \textsuperscript{60}Co buildup cap and verify how it establishes electronic equilibrium when calibrating in free air.
+  \item \textbf{Parallel-Plate Chamber Inspection:} Examine the plane-parallel chamber model, noting the thin entrance window, rear collecting plate, and wide guard ring defining the sensitive volume.
+  \item \textbf{Electrometer Circuit Tracing:} Trace the negative-feedback op-amp schematic (Figure~\ref{fig:electrometer_diagram}) and distinguish switch positions for rate mode ($R_f$) and integrated charge mode ($C_f$).
+  \item \textbf{Environmental Correction Calculation:} Measure the ambient laboratory temperature $T$ and atmospheric pressure $P$, and compute the air-density correction factor $k_{TP}$ using Equation~\eqref{eq:ktp_correction}.
+\end{enumerate}
+
+\section{Data \& Observations}
+
+\begin{table}[H]
+  \centering
+  \caption{Structural and clinical comparison between cylindrical (Farmer) and parallel-plate ionization chambers.}
+  \label{tab:chamber_comparison}
+  \renewcommand{\arraystretch}{1.55}%
+  \begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Design Parameter} &
+    \textbf{Cylindrical (Farmer) Chamber} &
+    \textbf{Parallel-Plate Chamber} \\
+    \midrule
+    Electrode Geometry & & \\ \hline
+    Typical Active Volume & & \\ \hline
+    Wall / Window Material & & \\ \hline
+    Guard Electrode Role & & \\ \hline
+    Primary Clinical Beam Uses & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\noindent
+\textbf{Ambient Environmental Readings:}\quad
+$T = \rule{1.4cm}{0.4pt}\;\unit{\celsius}$, \hfill
+$P = \rule{1.6cm}{0.4pt}\;\unit{\kilo\pascal}$, \hfill
+$k_{TP} = \rule{1.6cm}{0.4pt}$
+
+\section{Discussion \& Review Questions}
+\begin{enumerate}
+  \item Draw a neat, labeled schematic diagram of a cylindrical Farmer-type ionization chamber, indicating the outer wall, central electrode, insulator, guard electrode, and buildup cap.
+  \item Explain the components and operating principles of an electrometer in both rate mode ($R_f$) and integrated charge mode ($C_f$).
+  \item Discuss the major advantages and disadvantages of gas-filled ionization chambers compared with other clinical dosimeters (e.g., radiographic film, TLDs, or silicon diodes).
+  \item Why must open-air ionization chamber readings be corrected for ambient temperature and pressure using $k_{TP}$? Explain physically in terms of gas density.
+  \item Why is a parallel-plate ionization chamber preferred over a Farmer chamber for low-energy electron beams ($< \qty{10}{\mega\electronvolt}$) and surface-dose measurements?
+\end{enumerate}
+
+% --- Post-Lab Study & Evaluation Sheet ----------------------------------------
+\setevalquestion{Draw and label the schematic of a Farmer-type cylindrical ionization chamber and its negative-feedback electrometer, explain the dual role of the guard electrode, and derive the effect of increased ambient temperature or decreased atmospheric pressure on raw chamber readings.}
+\input{templates/post_lab_report.tex}

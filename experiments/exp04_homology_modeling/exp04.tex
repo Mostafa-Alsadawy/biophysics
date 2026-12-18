@@ -1,0 +1,281 @@
+% ==============================================================================
+% experiments/exp04_homology_modeling/exp04.tex
+% Experiment 4: Homology Modeling of Three-Dimensional Protein Structure
+% ==============================================================================
+
+\experiment[Homology Modeling]{4}{Homology Modeling of Three-Dimensional Protein Structure}
+
+\begin{objectivesbox}
+  \begin{itemize}
+    \item Understand the theoretical foundation of comparative (homology) modeling and the $> \qty{40}{\percent}$ sequence identity threshold for reliable 3D structure prediction.
+    \item Execute the six-stage homology modeling workflow: template search, sequence--structure alignment, backbone copying, loop modeling, side-chain refinement, and energy minimization.
+    \item Build three-dimensional atomic models of a target protein (e.g., $\beta$-lactoglobulin) using \textbf{MODELLER} and select optimal structures via \textbf{DOPE} and \textbf{GA341} scores.
+    \item Evaluate stereochemical quality and per-residue energy profiles of predicted models.
+  \end{itemize}
+\end{objectivesbox}
+
+\begin{biorelevance}
+  Experimental determination of protein three-dimensional structures via X-ray crystallography, NMR spectroscopy, or cryo-electron microscopy is time-consuming and often constrained by crystallization or solubility bottlenecks. Homology modeling bridges the gap between millions of known protein sequences and solved Protein Data Bank (PDB) structures, enabling structural biologists to map disease-associated mutations onto 3D folds, locate enzyme active sites, and generate receptor targets for virtual drug screening.
+\end{biorelevance}
+
+\begin{safetybox}
+  \begin{itemize}
+    \item \textbf{File \& Script Management:} Work inside a dedicated project directory when running MODELLER Python scripts; verify input file extensions (\texttt{.ali}, \texttt{.py}, \texttt{.pdb}) before execution so existing output models are not overwritten.
+    \item \textbf{Model Validation Caution:} Never treat a raw homology model as an experimental crystal structure; always verify stereochemistry (Ramachandran $\phi/\psi$ angles, steric clashes) and template sequence identity before downstream docking or clinical interpretation.
+  \end{itemize}
+\end{safetybox}
+
+\section{Theoretical Background}
+
+\textbf{Homology modeling} (also called \textbf{comparative modeling}) is a computational method for predicting the three-dimensional atomic structure of an uncharacterized target protein from its amino acid sequence by using one or more experimentally solved homologous structures (\textbf{templates}) from the Protein Data Bank (PDB). The fundamental principle is that protein 3D structure is far more evolutionarily conserved than primary sequence: if two proteins share high sequence similarity, they adopt closely similar backbone folds.
+
+In practice, reliable homology modeling requires at least $\qty{40}{\percent}$ sequence identity between the target and template proteins; templates below $\qtyrange{30}{40}{\percent}$ identity yield progressively less accurate models and require extreme caution. While homology modeling predicts conserved $\text{C}_\alpha$ backbone coordinates with high to moderate accuracy, modeling variable surface loops and exact side-chain conformations remains challenging. Alternative structural prediction paradigms include \textbf{fold recognition (threading)} and \textbf{\emph{ab initio} prediction}.
+
+\subsection{Types of Comparative Modeling}
+\begin{itemize}
+  \item \textbf{Basic Modeling:} Uses a single template sharing very high sequence identity with the target protein.
+  \item \textbf{Advanced (Multi-Template) Modeling:} Combines multiple structural templates so that distinct domains or regions of the target are modeled from whichever template provides the highest local sequence identity and crystallographic resolution.
+  \item \textbf{Iterative Modeling:} Uses feedback from prior target--template alignments and preliminary models to refine sequence alignment and modeling restraints, improving final structural accuracy.
+\end{itemize}
+
+\subsection{The Six-Step Homology Modeling Workflow}
+
+\begin{enumerate}
+  \item \textbf{Step I -- Template Selection:} Search the PDB using heuristic alignment tools (BLAST or FASTA) for homologous solved structures. An ideal template exhibits $\ge \qty{40}{\percent}$ sequence identity, low $E$-value, high crystallographic resolution (low $R$-factor, typically $1.5$--$2.5$), and appropriate bound cofactors.
+  \item \textbf{Step II -- Sequence--Structure Alignment:} Realign the full-length target and selected template sequences using refined dynamic programming or structural alignment algorithms to eliminate misplaced gaps inside secondary-structure elements.
+  \item \textbf{Step III -- Backbone Model Building:} Copy the atomic coordinates of aligned residues directly from the template onto the target backbone. When aligned residues are identical, both main-chain and side-chain coordinates can be transferred; when conserved substitutions occur, only main-chain coordinates are copied initially.
+  \item \textbf{Step IV -- Loop Modeling:} Insertions and deletions create alignment gaps corresponding to flexible surface loops, which constitute a major source of modeling error. Two principal techniques handle loops:
+  \begin{itemize}
+    \item \emph{Database searching:} Scans solved PDB structures for loop fragments matching the endpoint stem geometry (e.g., FREAD, CODA).
+    \item \emph{Ab initio modeling:} Generates conformational ensembles by energy optimization and retains loops with low potential energy and $\phi, \psi$ torsion angles inside allowed regions of the Ramachandran plot.
+  \end{itemize}
+  \item \textbf{Step V -- Side-Chain Refinement:} Predict side-chain conformations for non-identical residues by searching favorable torsion angles ($\chi_1, \chi_2, \dots$) using empirical \textbf{rotamer libraries} extracted from high-resolution crystal structures to minimize steric clashes and interaction energy.
+  \item \textbf{Step VI -- Model Refinement and Evaluation:} Apply \textbf{energy minimization} (and optionally \textbf{molecular dynamics} simulation with explicit or implicit solvent) to relieve steric clashes and relax bond geometries toward a global energy minimum. Validate the final model for $\phi$--$\psi$ Ramachandran distribution, bond lengths, chirality, and stereochemical packing using validation tools such as \textbf{PROCHECK}, \textbf{WHATIF}, \textbf{ANOLEA}, \textbf{Verify3D}, and \textbf{ProSA}.
+\end{enumerate}
+
+Widely used homology modeling suites include \textbf{MODELLER}, \textbf{SWISS-MODEL}, \textbf{Schr\"odinger Prime}, and \textbf{3D-JIGSAW}. While homology models efficiently locate conserved core residues, predict structure--function hypotheses, and identify putative binding pockets, models based on $< \qty{70}{\percent}$ sequence identity are generally less reliable for high-precision ligand docking without further refinement.
+
+\section{Software, Tools \& Requirements}
+\begin{itemize}
+  \item Computer workstation with internet access and Python/command-line terminal.
+  \item Target protein sequence in FASTA format retrieved from \textbf{UniProt} (\url{https://www.uniprot.org/}).
+  \item \textbf{MODELLER} (e.g., MODELLER9v8 or newer) with tutorial input files and PDB template coordinate files.
+  \item Molecular visualization software: \textbf{PyMOL}, \textbf{UCSF Chimera}, or \textbf{RasMol}, plus \textbf{GNUPLOT} or Python \texttt{matplotlib} for energy profile plotting.
+\end{itemize}
+
+\section{Experimental Procedure}
+
+The following workflow illustrates comparative modeling of bovine $\beta$-lactoglobulin using MODELLER:
+
+\begin{enumerate}
+  \item \textbf{Retrieve Sequence \& Convert to PIR Format:} Download the target protein sequence from UniProt in FASTA format (Figure~\ref{fig:uniprot_fasta}) and convert it into MODELLER's PIR alignment format with a \texttt{.ali} extension (Figure~\ref{fig:pir_format}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.25\textheight, keepaspectratio]{figures/exp04_homology_modeling/image11.png}
+  \caption{Target protein sequence retrieved from UniProt in FASTA format.}
+  \label{fig:uniprot_fasta}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp04_homology_modeling/image12.png}
+  \caption{Target sequence formatted in MODELLER PIR (\texttt{.ali}) input format.}
+  \label{fig:pir_format}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item \textbf{Configure Profile Search Script:} Open the template-search script \texttt{build\_profile.py} and adjust the input \texttt{.ali} filename and database path (Figure~\ref{fig:build_profile_py}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.38\textheight, keepaspectratio]{figures/exp04_homology_modeling/image13.png}
+  \caption{MODELLER script (\texttt{build\_profile.py}) configured to search PDB homologs.}
+  \label{fig:build_profile_py}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{2}
+  \item \textbf{Run Profile Search:} Execute \texttt{betalactoglobulin\_build\_profile.py} from the MODELLER command interpreter (Figure~\ref{fig:run_profile}) to generate the profile output file (\texttt{.prf}, Figure~\ref{fig:prf_output}). Inspect columns II (PDB template code), XI (percentage sequence identity, ideally $> \qty{35}{\percent}$--$\qty{40}{\percent}$), and XII ($E$-value, ideally $0.0$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp04_homology_modeling/image14.png}
+    \caption{Executing \texttt{build\_profile.py} in the MODELLER command shell.}
+    \label{fig:run_profile}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.50\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.28\textheight, keepaspectratio]{figures/exp04_homology_modeling/image15.png}
+    \caption{Resulting \texttt{.prf} file listing candidate PDB templates, identities (col.~XI), and $E$-values (col.~XII).}
+    \label{fig:prf_output}
+  \end{minipage}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{3}
+  \item \textbf{Compare Candidate Templates:} List the top PDB hits with $E$-value $= 0.0$ inside \texttt{compare.py} using \texttt{alignment.compare\_structures()} (Figure~\ref{fig:compare_py}).
+  \item \textbf{Execute Template Comparison:} Run \texttt{compare.py} in the command interpreter (Figure~\ref{fig:run_compare}) to generate the structural comparison log and dendrogram (Figure~\ref{fig:compare_dendrogram}).
+  \item \textbf{Select Optimal Template:} Examine the dendrogram and \texttt{compare.log} for crystallographic $R$-factor (preferably $1.5$--$2.5$) and sequence identity ($> \qty{40}{\percent}$). For example, template \texttt{1bdma} exhibits an $R$-factor near $1.8$ and sequence identity $> \qty{40}{\percent}$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.23\textheight, keepaspectratio]{figures/exp04_homology_modeling/image16.png}
+    \caption{Configuring \texttt{compare.py} with candidate PDB templates.}
+    \label{fig:compare_py}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.23\textheight, keepaspectratio]{figures/exp04_homology_modeling/image17.png}
+    \caption{Running \texttt{compare.py} in the MODELLER terminal.}
+    \label{fig:run_compare}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.33\textheight, keepaspectratio]{figures/exp04_homology_modeling/image18.png}
+  \caption{Structural similarity dendrogram and resolution summary generated by \texttt{compare.py}.}
+  \label{fig:compare_dendrogram}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{6}
+  \item \textbf{Align Target and Template:} Update \texttt{align2d.py} with the target \texttt{.ali} file and chosen PDB template (Figure~\ref{fig:align2d_py}).
+  \item \textbf{Run 2D Alignment:} Execute \texttt{align2d.py} (Figure~\ref{fig:run_align2d}) to produce \texttt{.pir} and \texttt{.pap} alignment files (Figure~\ref{fig:pap_alignment}), where asterisks (\texttt{*}) mark identical residues. If alignment quality is poor, return to Step~6 and test an alternative template.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp04_homology_modeling/image19.png}
+    \caption{Target--template alignment script (\texttt{align2d.py}).}
+    \label{fig:align2d_py}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp04_homology_modeling/image20.png}
+    \caption{Running \texttt{align2d.py} in the command interpreter.}
+    \label{fig:run_align2d}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.31\textheight, keepaspectratio]{figures/exp04_homology_modeling/image21.png}
+  \caption{Target--template \texttt{.pap} alignment output showing conserved positions marked by asterisks.}
+  \label{fig:pap_alignment}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{8}
+  \item \textbf{Build 3D Models:} Configure \texttt{model-single.py} using the \texttt{automodel} class (specifying the number of output models, e.g., $5$, Figure~\ref{fig:model_single_py}) and execute the script (Figure~\ref{fig:run_model_single}).
+  \item \textbf{Rank Models via DOPE \& GA341 Scores:} Inspect the summary table at the end of the log file (Figure~\ref{fig:dope_scores}). Select the model with the lowest \textbf{DOPE} (Discrete Optimized Protein Energy) score and highest \textbf{GA341} score ($0.0$ worst to $1.0$ native-like), such as \texttt{B99990001.pdb} or \texttt{B99990002.pdb}, and visualize the generated \texttt{.pdb} structures in RasMol, Chimera, or PyMOL (Figure~\ref{fig:pdb_snapshot}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp04_homology_modeling/image22.png}
+    \caption{Configuring \texttt{model-single.py} for comparative model generation.}
+    \label{fig:model_single_py}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp04_homology_modeling/image23.png}
+    \caption{Executing \texttt{model-single.py} to generate 3D structures.}
+    \label{fig:run_model_single}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.18\textheight, keepaspectratio]{figures/exp04_homology_modeling/image24.png}
+  \caption{MODELLER output summary displaying DOPE and GA341 scores for candidate models.}
+  \label{fig:dope_scores}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.26\textheight, keepaspectratio]{figures/exp04_homology_modeling/image25.png}
+  \caption{Three-dimensional visualization of top-ranked homology models in PDB viewers.}
+  \label{fig:pdb_snapshot}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{10}
+  \item \textbf{Evaluate Per-Residue Energy:} Configure \texttt{evaluate\_model.py} with the top-scoring PDB file (e.g., \texttt{betalactoglobulin.B99990002.pdb}, Figure~\ref{fig:eval_py}) and execute it (Figure~\ref{fig:run_eval}) to write \texttt{betalactoglobulin.profile}.
+  \item \textbf{Plot \& Analyze Energy Profile:} Plot the per-residue DOPE energy profile comparing template and model using GNUPLOT or \texttt{plot\_profiles.py} (Figure~\ref{fig:dope_profile}). Identify low-energy conserved segments (e.g., residues $50$--$80$ and $240$--$270$) versus high-energy variable loop regions that may require further refinement.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp04_homology_modeling/image26.png}
+    \caption{Configuring \texttt{evaluate\_model.py} for the selected PDB model.}
+    \label{fig:eval_py}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp04_homology_modeling/image27.png}
+    \caption{Running \texttt{evaluate\_model.py} to compute per-residue DOPE profiles.}
+    \label{fig:run_eval}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.31\textheight, keepaspectratio]{figures/exp04_homology_modeling/image28.png}
+  \caption{Per-residue DOPE energy profile comparing the predicted homology model against the crystallographic template.}
+  \label{fig:dope_profile}
+\end{figure}
+
+\section{Data \& Observations}
+
+\begin{table}[H]
+  \centering
+  \caption{Template selection, model scoring (DOPE / GA341), and validation summary.}
+  \label{tab:homology_data}
+  \renewcommand{\arraystretch}{1.5}%
+  \begin{tabularx}{\linewidth}{@{} l *{5}{>{\centering\arraybackslash}X} @{}}
+    \toprule
+    \textbf{Model / Template} &
+    \textbf{PDB Code} &
+    \textbf{Identity (\unit{\percent})} &
+    \textbf{$R$-factor / $E$-value} &
+    \textbf{DOPE Score} &
+    \textbf{GA341 Score} \\
+    \midrule
+    Selected Template & & & & --- & --- \\ \hline
+    Model 1 (\texttt{B99990001}) & --- & --- & --- & & \\ \hline
+    Model 2 (\texttt{B99990002}) & --- & --- & --- & & \\ \hline
+    Model 3 (\texttt{B99990003}) & --- & --- & --- & & \\ \hline
+    Model 4 (\texttt{B99990004}) & --- & --- & --- & & \\ \hline
+    Model 5 (\texttt{B99990005}) & --- & --- & --- & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Discussion \& Review Questions}
+\begin{enumerate}
+  \item Why is a sequence identity threshold of at least $\qty{40}{\percent}$ generally required for reliable homology modeling, and what happens to structural accuracy below this threshold?
+  \item Explain why loop modeling is typically the least accurate stage of comparative modeling and contrast database-search vs.\ \emph{ab initio} loop modeling strategies.
+  \item What do the DOPE and GA341 assessment scores measure in MODELLER, and how do you select the best model among several generated candidates?
+  \item How does a per-residue DOPE energy profile help distinguish well-modeled core regions from poorly constrained variable regions?
+\end{enumerate}
+
+% --- Post-Lab Study & Evaluation Sheet ----------------------------------------
+\setevalquestion{Outline the six sequential stages of homology modeling, explain why side-chain and loop conformations are harder to predict than the conserved protein backbone, and describe how energy minimization and Ramachandran validation improve model reliability.}
+\input{templates/post_lab_report.tex}

@@ -1,0 +1,200 @@
+% ==============================================================================
+% experiments/exp03_protein_sequence/exp03.tex
+% Experiment 3: Protein Sequence Alignment and Bioinformatics Analysis
+% ==============================================================================
+
+\experiment[Protein Sequence Alignment]{3}{Protein Sequence Alignment and Bioinformatics Analysis}
+
+\begin{objectivesbox}
+  \begin{itemize}
+    \item Understand the principles of pairwise and multiple sequence alignment (MSA) and their role in identifying structural, functional, and evolutionary homology.
+    \item Distinguish between global (Needleman--Wunsch) and local (Smith--Waterman) alignment strategies and heuristic database searches (BLAST and FASTA).
+    \item Configure key alignment parameters including substitution matrices (PAM and BLOSUM), gap opening/extension penalties, word size, and $E$-value thresholds.
+    \item Perform protein sequence alignment and interpret consensus conservation symbols and phylogenetic trees (cladograms and phylograms).
+  \end{itemize}
+\end{objectivesbox}
+
+\begin{biorelevance}
+  Sequence alignment is the cornerstone of molecular biophysics and computational biology. Comparing an uncharacterized protein sequence against curated databases enables researchers to infer three-dimensional structure, identify conserved catalytic residues or transmembrane domains, detect disease-causing missense mutations, and reconstruct evolutionary relationships across species. Pairwise and multiple alignments directly guide homology modeling, protein function annotation, and structure-based drug design.
+\end{biorelevance}
+
+\begin{safetybox}
+  \begin{itemize}
+    \item \textbf{Data Integrity \& Reproducibility:} Always record exact database accession numbers (e.g., UniProt IDs), FASTA headers, software versions, and scoring matrix parameters so computational runs remain fully reproducible.
+    \item \textbf{Server \& Ergonomic Hygiene:} Submit large batch queries responsibly to public web servers (NCBI BLAST, EBI Clustal Omega) and maintain proper posture and screen breaks during extended bioinformatics sessions.
+  \end{itemize}
+\end{safetybox}
+
+\section{Theoretical Background}
+
+Bioinformatics integrates biology and computer science to store, analyze, and interpret large-scale biomolecular data. Following the Human Genome Project, computational sequence analysis became indispensable across proteomics, transcriptomics, and molecular modeling. \textbf{Sequence alignment} arranges two or more nucleotide or amino acid sequences to maximize regions of identity and similarity. Comparing a query sequence against database entries reveals functional, structural, and evolutionary relationships: two sequences derived from a common ancestral gene are termed \textbf{homologous}.
+
+\subsection{Classification of Sequence Alignment}
+
+Based on sequence coverage, alignments are divided into two categories:
+\begin{enumerate}
+  \item \textbf{Global Sequence Alignment:} Scans the entire length of all compared sequences, inserting gaps where necessary to align sequences end-to-end (best suited for sequences of similar length and overall homology):
+  \begin{center}
+    \texttt{Seq 1: T A G C - G C - G T} \\
+    \texttt{Seq 2: - A - C A C A G T -}
+  \end{center}
+  \item \textbf{Local Sequence Alignment:} Identifies localized segments of high similarity within longer, otherwise divergent sequences:
+  \begin{center}
+    \texttt{Seq 1: C G A T A A C G T A T} \\
+    \texttt{Seq 2: - - A T A A A C - - -}
+  \end{center}
+\end{enumerate}
+
+Based on the number of sequences compared, alignment is categorized into \textbf{pairwise sequence alignment} (two sequences) and \textbf{multiple sequence alignment} (three or more sequences).
+
+\subsection{Pairwise Alignment Methods and Parameters}
+
+Three principal computational strategies are used for pairwise alignment:
+\begin{itemize}
+  \item \textbf{Dot Plot:} A graphical matrix method comparing two sequences along perpendicular axes to reveal regions of similarity, repeats, or inversions via diagonal dot patterns.
+  \item \textbf{Dynamic Programming:} Guarantees an optimal mathematical alignment by decomposing the problem into overlapping sub-problems, implemented in the \textbf{Needleman--Wunsch} algorithm (global) and the \textbf{Smith--Waterman} algorithm (local).
+  \item \textbf{Heuristic Methods:} Rapidly search a query sequence against massive databases by locating short matching seeds and extending them in decreasing order of similarity, as implemented in \textbf{BLAST} and \textbf{FASTA}.
+\end{itemize}
+
+Key alignment parameters governing heuristic searches include:
+\begin{itemize}
+  \item \textbf{Max Target Sequences:} Limits the maximum number of aligned database hits displayed in the output.
+  \item \textbf{Expect Threshold ($E$-value):} A statistical indicator (Karlin \& Altschul, 1990) estimating the number of alignments with a given score expected to occur purely by random chance. Smaller $E$-values indicate higher statistical significance (default is typically $10$).
+  \item \textbf{Query Match / Coverage:} Restricts the query range or highlights strong local matches relative to weaker hits.
+  \item \textbf{Word Size:} The minimum length of exact initial seed matches required to trigger alignment extension (typically $3$ residues for standard protein BLAST, or $2$ for short, nearly exact matches).
+\end{itemize}
+
+\subsection{Scoring Schemes and Gap Costs}
+
+Substitution matrices assign numerical scores to every possible aligned amino acid pair based on evolutionary substitution frequencies:
+\begin{itemize}
+  \item \textbf{PAM (Point Accepted Mutation):} Derived from closely related proteins to model accepted evolutionary substitutions. \textbf{PAM30} is suited for short, highly similar alignments ($< \qty{35}{\percent}$ divergence), whereas \textbf{PAM70} is used for sequences sharing \qtyrange{30}{50}{\percent} identity.
+  \item \textbf{BLOSUM (Blocks Substitution Matrix):} Derived from conserved ungapped sequence blocks of distantly related proteins. \textbf{BLOSUM62} is the standard default for general protein similarity searches, while \textbf{BLOSUM45} is better suited for longer, weaker alignments.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.35\textheight, keepaspectratio]{figures/exp03_protein_sequence/image6.png}
+  \caption{Example scoring parameters panel showing substitution matrix selection (PAM/BLOSUM) and gap cost settings.}
+  \label{fig:blast_scoring}
+\end{figure}
+
+\textbf{Gap Costs:} A gap represents an insertion or deletion (indel) introduced to bring homologous residues into register. To prevent excessive fragmentation, alignments apply an affine penalty combining a \textbf{gap opening (existence) penalty} (commonly $10$ or $11$) and a smaller \textbf{gap extension penalty} (commonly $1$ in BLAST, or $0.20$ in MSA) for each additional residue in the gap (Figure~\ref{fig:blast_scoring}).
+
+\subsection{Multiple Sequence Alignment and Phylogenetic Analysis}
+
+\textbf{Multiple Sequence Alignment (MSA)} aligns three or more protein or nucleic acid sequences simultaneously to detect conserved domains, catalytic motifs, and evolutionary patterns across a protein family. Widely used MSA tools include \textbf{Clustal}, \textbf{T-Coffee}, \textbf{PHYLIP}, \textbf{MSA}, and \textbf{MUSCLE}.
+
+MSA outputs are commonly saved in \textbf{FASTA/Pearson} format (single-letter amino acid codes preceded by a \texttt{>} header line) or \textbf{PHYLIP} format (limiting sequence IDs to $8$--$10$ characters) for phylogenetic tree reconstruction:
+\begin{itemize}
+  \item \textbf{Cladogram:} Displays relative branching order (topology) of taxa; branch lengths are uniform and not proportional to evolutionary divergence time.
+  \item \textbf{Phylogram:} A scaled tree in which branch lengths are directly proportional to the amount of inferred evolutionary sequence change.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp03_protein_sequence/image7.jpeg}
+    \par\vspace{3pt}{\sffamily\scriptsize (a) Cladogram (unscaled branch lengths)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp03_protein_sequence/image8.jpeg}
+    \par\vspace{3pt}{\sffamily\scriptsize (b) Phylogram (branch lengths scaled to divergence)}
+  \end{minipage}
+  \caption{Comparison of phylogenetic tree representations derived from multiple sequence alignment.}
+  \label{fig:phylo_trees}
+\end{figure}
+
+In Clustal-style alignments and visualization editors such as \textbf{Jalview} (Figure~\ref{fig:msa_consensus}), three consensus symbols summarize column conservation:
+\begin{itemize}
+  \item \textbf{Asterisk (\texttt{*}):} Positions containing a single, fully conserved residue across all sequences.
+  \item \textbf{Colon (\texttt{:}):} Conservation between amino acid groups with strongly similar physicochemical properties (score $> 0.5$ in the PAM250 matrix).
+  \item \textbf{Period (\texttt{.}):} Conservation between groups with weakly similar properties (score $\le 0.5$ in the PAM250 matrix).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth, height=0.33\textheight, keepaspectratio]{figures/exp03_protein_sequence/image9.png}
+  \caption{Multiple sequence alignment view illustrating amino acid physicochemical color coding and consensus symbols (\texttt{*}, \texttt{:}, \texttt{.}).}
+  \label{fig:msa_consensus}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Standard Clustal/Jalview amino acid color coding by physicochemical property.}
+  \label{tab:aa_color_code}
+  \begin{tabular}{@{} l l l @{}}
+    \toprule
+    \textbf{Color} & \textbf{Residues (1-Letter Code)} & \textbf{Physicochemical Class} \\
+    \midrule
+    Orange & \texttt{G} & Glycine (small/flexible) \\
+    Red & \texttt{H, K, R} & Positively charged (basic) \\
+    Blue & \texttt{F, W, Y, M} & Aromatic / large hydrophobic \\
+    Green & \texttt{I, L, V, T, N} & Aliphatic hydrophobic / polar uncharged \\
+    Yellow & \texttt{P} & Proline (cyclic/helix-breaker) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Software, Tools \& Requirements}
+\begin{itemize}
+  \item Computer workstation with internet access and modern web browser.
+  \item Online alignment servers: NCBI Protein BLAST / Pairwise BLAST and EMBL-EBI Clustal Omega / MUSCLE.
+  \item Sequence visualization software: \textbf{Jalview} (Java alignment editor) and UniProt database access.
+\end{itemize}
+
+\section{Experimental Procedure}
+\begin{enumerate}
+  \item \textbf{Select Alignment Mode:} Open the sequence alignment web tool and choose either \emph{Pairwise Sequence Alignment} (for two sequences) or \emph{Multiple Sequence Alignment} (for three or more sequences).
+  \item \textbf{Input Subject Sequence:} Paste the subject protein sequence into the target input box or upload a \texttt{.fasta} file via the browse tab (Figure~\ref{fig:alignment_interface}).
+  \item \textbf{Input Query Sequence:} Paste or upload the query protein sequence in FASTA format into the query field.
+  \item \textbf{Configure General Parameters:} For pairwise alignment, set \emph{Max target sequences}, \emph{Word size}, \emph{Expect threshold} ($E$-value), and query range. For MSA, select the protein weight matrix, clustering method, and output file format while keeping gap opening and extension penalties consistent across runs.
+  \item \textbf{Select Scoring Matrix \& Gap Costs:} Choose an appropriate substitution matrix (\textbf{BLOSUM62} for general similarity, \textbf{BLOSUM45} for distant homologs, or \textbf{PAM30/70} for closely related sequences) and verify gap opening/extension penalties. Enable the \emph{low-complexity region} filter to mask repetitive segments and improve search sensitivity.
+  \item \textbf{Execute \& Interpret Results:} Click the \emph{Align} button to run the alignment. Inspect the percentage identity, $E$-value, alignment score, conserved residues (\texttt{*}, \texttt{:}, \texttt{.}), and phylogenetic tree in Jalview or the web viewer.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.35\textheight, keepaspectratio]{figures/exp03_protein_sequence/image10.png}
+  \caption{Web interface for submitting query and subject protein sequences in FASTA format for pairwise alignment.}
+  \label{fig:alignment_interface}
+\end{figure}
+
+\section{Data \& Observations}
+
+\begin{table}[H]
+  \centering
+  \caption{Pairwise and multiple protein sequence alignment results.}
+  \label{tab:seq_align_data}
+  \renewcommand{\arraystretch}{1.55}%
+  \begin{tabularx}{\linewidth}{@{} l *{6}{>{\centering\arraybackslash}X} @{}}
+    \toprule
+    \textbf{Run / Mode} &
+    \textbf{Query / Subject IDs} &
+    \textbf{Matrix} &
+    \textbf{Gap Open / Ext.} &
+    \textbf{Identity (\unit{\percent})} &
+    \textbf{$E$-value} &
+    \textbf{Alignment Score} \\
+    \midrule
+    Pairwise 1 & & & & & & \\ \hline
+    Pairwise 2 & & & & & & \\ \hline
+    Pairwise 3 & & & & & & \\ \hline
+    MSA Run & & & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Discussion \& Review Questions}
+\begin{enumerate}
+  \item Distinguish between global sequence alignment and local sequence alignment. Under what biological circumstances is local alignment preferred over global alignment?
+  \item What does the Expect Threshold ($E$-value) represent statistically, and why does a smaller $E$-value indicate greater confidence in sequence homology?
+  \item Compare PAM and BLOSUM substitution matrices. Why is BLOSUM62 commonly used as the default matrix for general protein sequence comparisons?
+  \item Explain the difference between a cladogram and a phylogram, and interpret the meaning of \texttt{*}, \texttt{:}, and \texttt{.} symbols in an MSA output.
+\end{enumerate}
+
+% --- Post-Lab Study & Evaluation Sheet ----------------------------------------
+\setevalquestion{Contrast dynamic programming alignment algorithms (Needleman--Wunsch and Smith--Waterman) with heuristic database search methods (BLAST/FASTA), and explain how changing the substitution matrix and gap penalties alters the resulting alignment.}
+\input{templates/post_lab_report.tex}

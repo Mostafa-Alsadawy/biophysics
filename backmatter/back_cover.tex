@@ -6,6 +6,7 @@
 \thispagestyle{empty}
 \hypersetup{pageanchor=false}
 \null
+{\linespread{1.0}\selectfont%
 \begin{tikzpicture}[remember picture, overlay]
   \coordinate (SW) at (current page.south west);
 
@@ -88,6 +89,7 @@
       {\fontsize{9.5}{13}\selectfont\sffamily\color{mutedgray}Academic Year 2026/2027}\\[2pt]
     };
 
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \clearpage
 \hypersetup{pageanchor=true}

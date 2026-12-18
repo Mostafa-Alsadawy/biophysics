@@ -1,12 +1,80 @@
-\contentsline {chapter}{Experiment 1:\hspace {0.6em}Determination of Fluid Viscosity Using Ostwald Viscometer}{1}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Theoretical Background}{1}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Apparatus \& Materials}{3}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Experimental Procedure}{3}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Data \& Observations}{4}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Discussion \& Review Questions}{4}{section.1.5}%
-\contentsline {chapter}{Experiment 2:\hspace {0.6em}Experiment Title Placeholder}{9}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Theoretical Background}{9}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Apparatus \& Materials}{9}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Experimental Procedure}{9}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Data \& Observations}{10}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Discussion \& Review Questions}{10}{section.2.5}%
+\contentsline {chapter}{Experiment 1:\hspace {0.6em}Discovering the Absorption Spectrum of Chlorophyll and Visible Dyes}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Theoretical Background}{2}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Classification of Spectroscopy}{2}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Visible Light, Color, and Spectrophotometry}{3}{subsection.1.1.2}%
+\contentsline {section}{\numberline {1.2}Apparatus \& Materials}{4}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Experimental Procedure}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Data \& Observations}{5}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Discussion \& Review Questions}{5}{section.1.5}%
+\contentsline {chapter}{Experiment 2:\hspace {0.6em}Microscopy: Resolving Power and Measurement of Numerical Aperture}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Theoretical Background}{12}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Diffraction, Resolving Power, and Numerical Aperture}{12}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Principle of Numerical Aperture Measurement}{13}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Apparatus \& Materials}{14}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Experimental Procedure}{14}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Data \& Observations}{15}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Discussion \& Review Questions}{15}{section.2.5}%
+\contentsline {chapter}{Experiment 3:\hspace {0.6em}Protein Sequence Alignment and Bioinformatics Analysis}{20}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Theoretical Background}{21}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Classification of Sequence Alignment}{21}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Pairwise Alignment Methods and Parameters}{21}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Scoring Schemes and Gap Costs}{22}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Multiple Sequence Alignment and Phylogenetic Analysis}{23}{subsection.3.1.4}%
+\contentsline {section}{\numberline {3.2}Software, Tools \& Requirements}{24}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Experimental Procedure}{24}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Data \& Observations}{26}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Discussion \& Review Questions}{26}{section.3.5}%
+\contentsline {chapter}{Experiment 4:\hspace {0.6em}Homology Modeling of Three-Dimensional Protein Structure}{31}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Theoretical Background}{32}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Types of Comparative Modeling}{32}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}The Six-Step Homology Modeling Workflow}{32}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Software, Tools \& Requirements}{33}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Experimental Procedure}{34}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Data \& Observations}{38}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Discussion \& Review Questions}{39}{section.4.5}%
+\contentsline {chapter}{Experiment 5:\hspace {0.6em}Computational Protein Function Annotation Using Gene Ontology}{44}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Theoretical Background}{45}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}The Three Gene Ontology (GO) Domains}{45}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Databases, Ontologies, and GO Limitations}{45}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Software, Tools \& Requirements}{46}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Experimental Procedure}{46}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Data \& Observations}{49}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Discussion \& Review Questions}{49}{section.5.5}%
+\contentsline {chapter}{Experiment 6:\hspace {0.6em}Molecular Docking and Protein--Ligand Interaction Analysis}{55}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Theoretical Background}{56}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Intermolecular Forces in Docking}{56}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Search Algorithms and Scoring Functions}{56}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Sphere-Matching Concept and Docking Regimes}{57}{subsection.6.1.3}%
+\contentsline {subsection}{\numberline {6.1.4}Four Major Steps and Lipinski's Rule of Five}{57}{subsection.6.1.4}%
+\contentsline {section}{\numberline {6.2}Software, Tools \& Requirements}{58}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Experimental Procedure}{58}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Data \& Observations}{61}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Discussion \& Review Questions}{61}{section.6.5}%
+\contentsline {chapter}{Experiment 7:\hspace {0.6em}Mapping Equipotential Lines and Electric Fields}{66}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Theoretical Background}{67}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Potential Energy, Electric Potential, and Field}{67}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Equipotentials and Electric Field Geometry}{67}{subsection.7.1.2}%
+\contentsline {section}{\numberline {7.2}Apparatus \& Materials}{68}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Experimental Procedure}{68}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Data \& Observations}{69}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Discussion \& Review Questions}{69}{section.7.5}%
+\contentsline {chapter}{Experiment 8:\hspace {0.6em}Structure and Operating Principles of Ionization Chambers in Radiation Dosimetry}{76}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Theoretical Background}{77}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}Structural Features and Functionality}{77}{subsection.8.1.1}%
+\contentsline {subsection}{\numberline {8.1.2}Environmental Corrections and Electrometer Readout}{77}{subsection.8.1.2}%
+\contentsline {subsection}{\numberline {8.1.3}Types of Ionization Chambers in Radiotherapy Dosimetry}{78}{subsection.8.1.3}%
+\contentsline {subsubsection}{Cylindrical (Thimble-Type) Ionization Chambers}{78}{subsubsection*.46}%
+\contentsline {subsubsection}{Parallel-Plate (Plane-Parallel) Ionization Chambers}{78}{subsubsection*.48}%
+\contentsline {section}{\numberline {8.2}Apparatus \& Materials}{79}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Experimental Procedure}{80}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Data \& Observations}{80}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Discussion \& Review Questions}{81}{section.8.5}%
+\contentsline {chapter}{Experiment 9:\hspace {0.6em}Determination of Percentage Depth Dose (PDD) Curves of a Photon Beam Using Radiographic Film}{86}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Theoretical Background}{87}{section.9.1}%
+\contentsline {subsection}{\numberline {9.1.1}Percentage Depth Dose (PDD)}{87}{subsection.9.1.1}%
+\contentsline {subsection}{\numberline {9.1.2}Radiographic Film Dosimetry and Optical Density}{87}{subsection.9.1.2}%
+\contentsline {subsection}{\numberline {9.1.3}Optical Readout Using a Laser and Photoresistor}{88}{subsection.9.1.3}%
+\contentsline {section}{\numberline {9.2}Apparatus \& Materials}{89}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Experimental Procedure}{89}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Data \& Observations}{90}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Discussion \& Review Questions}{91}{section.9.5}%

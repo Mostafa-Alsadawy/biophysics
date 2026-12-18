@@ -1,0 +1,208 @@
+% ==============================================================================
+% experiments/exp09_pdd_film/exp09.tex
+% Experiment 9: Determination of Percentage Depth Dose (PDD) Curves Using Film
+% ==============================================================================
+
+\experiment[Percentage Depth Dose (PDD)]{9}{Determination of Percentage Depth Dose (PDD) Curves of a Photon Beam Using Radiographic Film}
+
+\begin{objectivesbox}
+  \begin{itemize}
+    \item Understand the physical definition of central-axis Percentage Depth Dose ($\text{PDD}$) and its dependence on beam energy, Linear Energy Transfer ($\text{LET}$), and skin-sparing buildup.
+    \item Explain the radiation-induced darkening mechanism of silver-bromide radiographic film and the definition of optical density ($\text{OD}$) via Beer--Lambert transmittance.
+    \item Measure transmitted laser light indirectly using a photoresistor (LDR) and compute $\text{OD} = \log_{10}(R_t / R_0)$ along the central beam axis at \qty{0.5}{\centi\meter} depth intervals.
+    \item Construct and interpret the experimental $\text{PDD}$ depth-dose curve on millimeter graph paper.
+  \end{itemize}
+\end{objectivesbox}
+
+\begin{biorelevance}
+  External-beam cancer radiotherapy aims to deliver a lethal radiation dose to deep-seated tumors while sparing surrounding healthy organs and skin. Treatment planning systems rely critically on accurate central-axis Percentage Depth Dose ($\text{PDD}$) curves to determine the depth of maximum dose ($d_{\max}$) and the exponential attenuation profile for Cobalt-60 ($\gamma$-ray) or megavoltage linear accelerator (LINAC) X-ray beams. Radiographic and radiochromic film dosimetry further provides high-resolution two-dimensional verification of field flatness, symmetry, and isodose distributions.
+\end{biorelevance}
+
+\begin{safetybox}
+  \begin{itemize}
+    \item \textbf{Laser Eye Safety:} Never look directly into the laser beam or reflect the beam toward eye level; mount the laser pointer/generator securely on an optical rail at bench height and terminate the beam on the photoresistor housing.
+    \item \textbf{Radiation Safety:} Pre-irradiated, developed radiographic films used in this teaching lab are completely non-radioactive; if irradiating fresh films in a clinical facility, follow institutional radiation protection shielding and ALARA rules.
+    \item \textbf{Film Handling:} Handle the exposed radiographic film only by its outer margins so fingerprints, scratches, or dust do not artificially attenuate the laser beam.
+  \end{itemize}
+\end{safetybox}
+
+\section{Theoretical Background}
+
+Radiotherapy is localized cancer treatment designed to maximize absorbed dose within a target tumor while minimizing dose to adjacent normal tissue. Achieving this requires precise measurement of the spatial dose distribution using dosimeters such as ionization chambers, thermoluminescent dosimeters (TLDs), semiconductor diodes, and radiographic films.
+
+The depth-dose profile of an ionizing beam is closely governed by its quality and \textbf{Linear Energy Transfer} ($\text{LET} = dE/dL$), defined as the average energy deposited per unit path length. Beyond the surface \textbf{buildup region} (ending at the depth of maximum dose $d_{\max}$, where electronic equilibrium is established), higher-energy photon beams possess greater penetrating power and consequently deliver higher percentage depth doses at deep tissue depths (Figure~\ref{fig:pdd_let}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth, height=0.30\textheight, keepaspectratio]{figures/exp09_pdd/pdd_let_curves.png}
+  \caption{(a) Central-axis PDD curves in water for orthovoltage, \textsuperscript{60}Co, and megavoltage X-ray beams; (b) Kerma and absorbed dose versus depth illustrating the surface buildup region.}
+  \label{fig:pdd_let}
+\end{figure}
+
+\subsection{Percentage Depth Dose (PDD)}
+
+Along the central axis of a radiation beam, dose distribution is characterized by normalizing the absorbed dose $D_d$ at any depth $d$ to the absorbed dose $D_{d_0}$ at a fixed reference depth $d_0$ (typically $d_{\max}$):
+\begin{equation}
+  P = \text{PDD}(d) = \left(\frac{D_d}{D_{d_0}}\right) \times \qty{100}{\percent}
+  \label{eq:pdd_def}
+\end{equation}
+
+\subsection{Radiographic Film Dosimetry and Optical Density}
+
+A radiographic film consists of a transparent base (cellulose acetate or polyester resin) coated with an emulsion containing microscopic silver bromide ($\text{AgBr}$) crystals. Exposure to ionizing radiation or visible light induces a chemical change forming a \textbf{latent image}. During chemical development, exposed crystals are reduced to opaque metallic silver grains; subsequent fixing dissolves unexposed $\text{AgBr}$ granules, leaving clear film in unirradiated areas. Thus, local film blackening increases with absorbed radiation energy.
+
+Film blackening is quantified with a \textbf{densitometer}---a collimated light source and photodetector measuring incident light intensity $I_0$ (without film) and transmitted intensity $I_t$ (through the film). The \textbf{optical density} ($\text{OD}$) is defined as:
+\begin{equation}
+  \text{OD} = \log_{10}\!\left(\frac{I_0}{I_t}\right)
+  \label{eq:od_intensity}
+\end{equation}
+In dosimetry, \textbf{net optical density} is obtained by subtracting the base-plus-fog $\text{OD}$ of an unexposed processed film from the measured $\text{OD}$. A plot of net $\text{OD}$ against radiation dose is called the \textbf{sensitometric curve} or \textbf{H--D curve} (Figure~\ref{fig:sensitometric_curve}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.66\linewidth, height=0.28\textheight, keepaspectratio]{figures/exp09_pdd/sensitometric_curve.png}
+  \caption{Sensitometric (H--D) characteristic curves of Kodak XV-2 and Kodak RPM-2 (Type~M) dosimetry films.}
+  \label{fig:sensitometric_curve}
+\end{figure}
+
+Film speed and linearity are key selection criteria; if exposure enters the nonlinear saturation region, calibration corrections are required to convert $\text{OD}$ to dose. Because the photoelectric cross-section scales roughly as $Z^3$, high-$Z$ silver ($Z = 45$) in the emulsion strongly over-absorbs low-energy scattered photons ($< \qty{150}{\kilo\electronvolt}$). Together with processing variations, inter-film emulsion differences, and air-pocket artifacts, this limits film for absolute photon dosimetry. Nevertheless, radiographic film excels at checking beam flatness, symmetry, light-field coincidence, and relative megavoltage isodose curves ($\pm \qty{3}{\percent}$) when tightly sandwiched parallel to the beam axis inside a polystyrene phantom (with corner pinholes to vent trapped air).
+
+\subsection{Optical Readout Using a Laser and Photoresistor}
+
+In this laboratory, transmitted laser intensity $I_t$ is measured indirectly using a \textbf{photoresistor} (light-dependent resistor, LDR), whose electrical resistance $R$ is inversely proportional to incident illuminance:
+\begin{equation}
+  \frac{I_0}{I_t} = \frac{R_t}{R_0}
+  \qquad \Longrightarrow \qquad
+  \text{OD} = \log_{10}\!\left(\frac{R_t}{R_0}\right)
+  \label{eq:od_resistance}
+\end{equation}
+where $R_0$ is the photoresistor resistance under direct unattenuated laser illumination (no film inserted) and $R_t$ is the resistance measured through the film at depth $d$. Within the linear response region of the film, absorbed dose is proportional to optical density, yielding:
+\begin{equation}
+  \text{PDD}(d) = \frac{D_d}{D_{\max}} \times \qty{100}{\percent} = \frac{\text{OD}(d)}{\text{OD}_{\max}} \times \qty{100}{\percent}
+  \label{eq:pdd_od}
+\end{equation}
+
+\section{Apparatus \& Materials}
+\begin{itemize}
+  \item Photoresistor (LDR) mounted in a light-shielded holder and connected to a digital ohmmeter/multimeter.
+  \item Low-power collimated laser beam generator on an optical stand.
+  \item Pre-irradiated and processed radiographic film (exposed parallel to a photon beam axis in a phantom).
+  \item Fine millimeter ruler, fine-tip marker, and millimeter graph paper.
+\end{itemize}
+
+\section{Experimental Procedure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.82, >=stealth]
+      % Linac gantry head and stand
+      \draw[azharblue, line width=1pt, fill=softbg] (2.6, 0) rectangle (3.5, 2.5);
+      \draw[azharblue, line width=1pt, fill=softbg] (0.8, 2.0) rectangle (2.6, 2.45);
+      \draw[azharblue, line width=1pt, fill=azharblue!15] (0.95, 1.75) rectangle (1.65, 2.0);
+      % Table & phantom
+      \draw[azharblue, line width=1pt, fill=softbg] (0.2, 0.25) rectangle (2.3, 0.50);
+      \draw[azharblue, line width=0.9pt] (0.6, 0) rectangle (1.4, 0.25);
+      % Radiation beam cone & film phantom block
+      \fill[bioteal!22] (1.3, 1.75) -- (0.75, 0.50) -- (1.85, 0.50) -- cycle;
+      \draw[azharblue, line width=0.8pt] (1.3, 1.75) -- (0.75, 0.50) -- (1.85, 0.50) -- cycle;
+      \draw[warnred, line width=1pt, fill=warnred!25] (1.15, 0.50) rectangle (1.45, 0.95);
+      \node[font=\sffamily\scriptsize\color{textdark}] at (1.3, 2.75) {Radiation Head};
+      \node[font=\sffamily\scriptsize\color{warnred}] at (1.3, -0.25) {Film in Phantom};
+    \end{tikzpicture}
+    \par\vspace{3pt}{\sffamily\scriptsize (a) Parallel-axis film irradiation geometry}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.82, >=stealth]
+      % Exposed film with gradient shading
+      \shade[top color=azharblue!65, middle color=azharblue!22, bottom color=white]
+        (-1.4, -1.6) rectangle (1.4, 1.6);
+      \draw[azharblue, line width=1pt] (-1.4, -1.6) rectangle (1.4, 1.6);
+      % Vertical central axis
+      \draw[warnred, line width=0.9pt] (0, -1.45) -- (0, 1.55);
+      % 10 representative horizontal lines (schematic for 20 x 0.5 cm steps)
+      \foreach \y in {1.35, 1.05, 0.75, 0.45, 0.15, -0.15, -0.45, -0.75, -1.05} {
+        \draw[textdark, line width=0.55pt] (-1.15, \y) -- (1.15, \y);
+        \fill[warnred] (0, \y) circle (1.1pt);
+      }
+      \node[font=\sffamily\scriptsize\color{textdark}] at (0, -1.95) {Crossing points ($0.5\;\text{cm}$ depth steps)};
+    \end{tikzpicture}
+    \par\vspace{3pt}{\sffamily\scriptsize (b) Grid lines marked on irradiated film}
+  \end{minipage}
+  \caption{(a) Film irradiation parallel to the photon beam axis and (b) marking $20$ horizontal depth lines (\qty{0.5}{\centi\meter} spacing) intersecting the central beam axis.}
+  \label{fig:pdd_film_setup}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Film Irradiation Geometry:} Prepare (or obtain) a radiographic film irradiated parallel to the central photon beam axis inside a phantom (Figure~\ref{fig:pdd_film_setup}a).
+  \item \textbf{Laser Alignment:} Mount and focus the laser beam directly onto the active window of the photoresistor.
+  \item \textbf{Depth Grid Marking:} Draw $20$ parallel horizontal lines across the film at \qty{0.5}{\centi\meter} intervals ($d = \qty{0.5}{\centi\meter}$ to $\qty{10.0}{\centi\meter}$) and one perpendicular central vertical line along the beam axis (Figure~\ref{fig:pdd_film_setup}b).
+  \item \textbf{Mark Sampling Points:} Mark each intersection point along the central axis; each crossing point represents a specific tissue-equivalent depth $d$.
+  \item \textbf{Position Film in Optical Path:} Insert the film vertically between the laser source and the photoresistor so the laser passes perpendicularly through each marked central-axis crossing point in turn.
+  \item \textbf{Reference Reading ($R_0$):} With the film removed from the beam path, record the direct unattenuated photoresistor resistance $R_0$ (\unit{\ohm}) corresponding to $I_0$.
+  \item \textbf{Scan Depths:} Translate the film step-by-step across all $20$ marked depth intersections.
+  \item \textbf{Record Resistances:} Measure and record the photoresistor resistance $R_t$ (\unit{\ohm}) at each depth $d$ in Table~\ref{tab:pdd_data}.
+  \item \textbf{Calculate OD \& PDD:} Compute $R_t / R_0$, $\text{OD} = \log_{10}(R_t / R_0)$ using Equation~\eqref{eq:od_resistance}, identify $\text{OD}_{\max}$, and calculate $\text{PDD}(d) = (\text{OD} / \text{OD}_{\max}) \times \qty{100}{\percent}$ using Equation~\eqref{eq:pdd_od}.
+  \item \textbf{Plot Depth-Dose Curve:} Plot $\text{PDD}$ (\unit{\percent}) as a function of depth $d$ (\unit{\centi\meter}) on the attached millimeter graph sheet.
+\end{enumerate}
+
+\section{Data \& Observations}
+
+\noindent
+\textbf{Reference Baseline (No Film):}\quad
+$I_0\text{ status} = \text{Direct Laser}$, \hfill
+$R_0 = \rule{2.2cm}{0.4pt}\;\unit{\ohm}$, \hfill
+$\text{OD}_{\max} = \rule{2.0cm}{0.4pt}$
+
+\begin{table}[H]
+  \centering
+  \caption{Photoresistor resistance, optical density, and Percentage Depth Dose ($\text{PDD}$) measurements.}
+  \label{tab:pdd_data}
+  \renewcommand{\arraystretch}{1.22}%
+  \begin{tabularx}{\linewidth}{@{} c *{4}{>{\centering\arraybackslash}X} @{}}
+    \toprule
+    \textbf{Depth $d$ (\unit{\centi\meter})} &
+    \textbf{$R_t$ (\unit{\ohm})} &
+    \textbf{$R_t / R_0$} &
+    \textbf{$\text{OD} = \log_{10}(R_t / R_0)$} &
+    \textbf{$\text{PDD}$ (\unit{\percent})} \\
+    \midrule
+    0.5  & & & & \\ \hline
+    1.0  & & & & \\ \hline
+    1.5  & & & & \\ \hline
+    2.0  & & & & \\ \hline
+    2.5  & & & & \\ \hline
+    3.0  & & & & \\ \hline
+    3.5  & & & & \\ \hline
+    4.0  & & & & \\ \hline
+    4.5  & & & & \\ \hline
+    5.0  & & & & \\ \hline
+    5.5  & & & & \\ \hline
+    6.0  & & & & \\ \hline
+    6.5  & & & & \\ \hline
+    7.0  & & & & \\ \hline
+    7.5  & & & & \\ \hline
+    8.0  & & & & \\ \hline
+    8.5  & & & & \\ \hline
+    9.0  & & & & \\ \hline
+    9.5  & & & & \\ \hline
+    10.0 & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Discussion \& Review Questions}
+\begin{enumerate}
+  \item Explain the physical origin of the dose buildup region near the surface ($0$ to $d_{\max}$) for megavoltage photon beams, and explain why $d_{\max}$ increases with beam energy.
+  \item Derive the working optical density relation $\text{OD} = \log_{10}(R_t / R_0)$ starting from $\text{OD} = \log_{10}(I_0 / I_t)$ and the inverse proportionality between photoresistor resistance and light intensity.
+  \item Why is radiographic film containing silver bromide ($Z_{\text{Ag}} = 45$) unsuitable for absolute dosimetry of low-energy scattered photons ($< \qty{150}{\kilo\electronvolt}$)?
+  \item Why must trapped air pockets be vented from the film jacket when irradiating film inside a polystyrene phantom?
+  \item From your plotted $\text{PDD}$ curve, identify the depth of maximum dose $d_{\max}$ and the depth at which $\text{PDD}$ drops to \qty{50}{\percent} ($d_{50}$).
+\end{enumerate}
+
+% --- Post-Lab Study & Evaluation Sheet + Graph Paper --------------------------
+\setevalquestion{Define Percentage Depth Dose ($\text{PDD}$) and Linear Energy Transfer ($\text{LET}$), derive $\text{OD} = \log_{10}(R_t / R_0)$ for photoresistor densitometry, and discuss why silver-halide film exhibits energy dependence below \qty{150}{\kilo\electronvolt}.}
+\input{templates/post_lab_report.tex}
+\input{templates/graph_paper.tex}

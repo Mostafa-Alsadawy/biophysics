@@ -1,0 +1,339 @@
+% ==============================================================================
+% experiments/exp02_microscopy_na/exp02.tex
+% Experiment 2: Microscopy: Resolving Power and Measurement of Numerical Aperture
+% ==============================================================================
+
+\experiment[Microscopy \& Numerical Aperture]{2}{Microscopy: Resolving Power and Measurement of Numerical Aperture}
+
+\begin{objectivesbox}
+  \begin{itemize}
+    \item Understand image formation and total angular magnification in a compound optical microscope.
+    \item Explain the diffraction-limited resolving power of an objective lens according to Abbe's theory and define numerical aperture ($\text{NA}$).
+    \item Measure the aperture half-angle $\varphi$ and calculate the numerical aperture $a = \sin\varphi$ of microscope objective lenses in air using an optical bench setup.
+    \item Analyze how wavelength $\lambda$ and immersion media refractive index $n$ improve microscopic resolution.
+  \end{itemize}
+\end{objectivesbox}
+
+\begin{biorelevance}
+  Optical microscopy is indispensable in cell biology, histology, hematology, and microbiology for visualizing cellular organelles, erythrocytes, bacteria, and tissue architecture at the micrometer scale. Because diffraction limits the minimum resolvable feature size $d = \lambda / (n \sin\varphi)$, high-magnification diagnostic objectives employ oil immersion (cedar oil, $n \approx 1.55$, or synthetic immersion oil, $n \approx 1.515$) to increase numerical aperture beyond unity, enabling clear visualization of sub-micrometer bacterial morphology and intracellular inclusions.
+\end{biorelevance}
+
+\begin{safetybox}
+  \begin{itemize}
+    \item \textbf{Objective Lens Protection:} Never force the coarse focus downward while looking through the eyepiece; always bring the objective close to the slide while viewing from the side, then focus upward to avoid crushing slides or scratching front lens elements.
+    \item \textbf{Optical Cleaning:} Clean objective and eyepiece lenses exclusively with lens paper; never use dry rough tissue or organic solvents that can dissolve lens cement.
+    \item \textbf{Electrical \& Light Source Safety:} Avoid staring directly into the high-intensity spotlight source during optical bench alignment, and switch off lamps when not actively acquiring readings.
+  \end{itemize}
+\end{safetybox}
+
+\section{Theoretical Background}
+
+Optical microscopy has widespread applications across physics, biology, and medicine. A microscope is an optical instrument designed to increase the visual angle subtended by tiny objects placed near the instrument. Because most biological specimens are non-luminous, they must be intensely illuminated either from below (\textbf{transmission microscopes}) or from above (\textbf{reflection microscopes}) for opaque samples.
+
+A compound optical microscope consists of two converging lens systems mounted coaxially at an optical tube separation $L$: an \textbf{objective lens} of very short focal length $f_{\text{ob}}$ and an \textbf{eyepiece (ocular) lens} of longer focal length $f_{\text{oc}}$ acting as a simple magnifier. The specimen $PN$ is placed just outside the focal point of the objective ($x \approx f_{\text{ob}}$), which forms a real, magnified, inverted intermediate image $P'N'$. This intermediate image lies within the focal length of the eyepiece, which produces a final virtual, further magnified image $P''N''$ at the near point of distinct vision ($b = \qty{25}{\centi\meter}$), as illustrated in Figure~\ref{fig:microscope_rays}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.92, >=stealth]
+    % Optical axis
+    \draw[mutedgray, line width=0.6pt] (-5.6, 0) -- (5.9, 0);
+
+    % Objective lens at x = -3.4
+    \draw[azharblue, line width=1.2pt, fill=softbg]
+      (-3.4, -1.65) .. controls (-3.15, -0.55) and (-3.15, 0.55) .. (-3.4, 1.65)
+      .. controls (-3.65, 0.55) and (-3.65, -0.55) .. (-3.4, -1.65);
+
+    % Eyepiece lens at x = 3.8
+    \draw[azharblue, line width=1.2pt, fill=softbg]
+      (3.8, -1.9) .. controls (3.55, -0.65) and (3.55, 0.65) .. (3.8, 1.9)
+      .. controls (4.05, 0.65) and (4.05, -0.65) .. (3.8, -1.9);
+
+    % Focal points
+    \fill[azharblue] (-4.45, 0) circle (1.4pt) node[below=2pt, font=\sffamily\scriptsize] {$F_1$};
+    \fill[azharblue] (-2.35, 0) circle (1.4pt) node[above=2pt, font=\sffamily\scriptsize] {$F_1$};
+    \fill[azharblue] (2.25, 0) circle (1.4pt) node[above left=2pt, font=\sffamily\scriptsize] {$F_2$};
+
+    % Object PN at x = -4.95, height 0.45
+    \draw[->, warnred, line width=1.4pt] (-4.95, 0) -- (-4.95, 0.45);
+    \node[anchor=south, font=\sffamily\scriptsize\color{warnred}] at (-5.05, 0.45) {$P$};
+    \node[anchor=north, font=\sffamily\scriptsize\color{warnred}] at (-4.95, -0.05) {$N$};
+
+    % Intermediate real inverted image P'N' at x = 2.7, y = -1.05
+    \draw[->, bioteal!80!black, line width=1.4pt] (2.7, 0) -- (2.7, -1.05);
+    \node[anchor=south, font=\sffamily\scriptsize\color{bioteal!80!black}] at (2.7, 0.05) {$N'$};
+    \node[anchor=north, font=\sffamily\scriptsize\color{bioteal!80!black}] at (2.7, -1.08) {$P'$};
+
+    % Virtual final image P''N'' at x = 0.5, y = -2.45
+    \draw[->, azharblue, dashed, line width=1.4pt] (0.5, 0) -- (0.5, -2.45);
+    \node[anchor=south, font=\sffamily\scriptsize\color{azharblue}] at (0.5, 0.05) {$N''$};
+    \node[anchor=east, font=\sffamily\scriptsize\color{azharblue}] at (0.42, -2.45) {$P''$};
+
+    % Ray 1: parallel to axis from P -> through F1 -> to P'
+    \draw[textdark, line width=0.7pt] (-4.95, 0.45) -- (-3.4, 0.45) -- (2.7, -1.05);
+    % Ray 2: through optical center of objective -> to P'
+    \draw[textdark, line width=0.7pt] (-4.95, 0.45) -- (2.7, -1.05);
+    % Ray 3: through left F1 -> parallel after objective -> to P'
+    \draw[textdark, line width=0.7pt] (-4.95, 0.45) -- (-3.4, -1.05) -- (2.7, -1.05);
+
+    % Rays from P' through eyepiece to eye
+    \draw[textdark, line width=0.7pt] (2.7, -1.05) -- (3.8, -1.05) -- (5.3, 0.25);
+    \draw[textdark, line width=0.7pt] (2.7, -1.05) -- (3.8, 0.0) -- (4.8, 0.95);
+    % Virtual backward extensions to P''
+    \draw[azharblue, dashed, line width=0.7pt] (0.5, -2.45) -- (3.8, -1.05);
+    \draw[azharblue, dashed, line width=0.7pt] (0.5, -2.45) -- (3.8, 0.0);
+
+    % Eye symbol
+    \draw[azharblue, line width=0.8pt] (5.55, 0.35) -- (5.1, 0.1) -- (5.55, -0.15);
+    \draw[azharblue, line width=0.8pt] (5.35, 0.24) arc[start angle=120, end angle=240, radius=0.22cm];
+
+    % Dimension lines: fob, foc, b, L
+    \draw[dotted, mutedgray] (-4.45, 0) -- (-4.45, -1.9);
+    \draw[dotted, mutedgray] (-3.4, -1.65) -- (-3.4, -3.1);
+    \draw[dotted, mutedgray] (-2.35, 0) -- (-2.35, -1.9);
+    \draw[<->, mutedgray, line width=0.7pt] (-4.45, -1.8) -- (-3.4, -1.8)
+      node[midway, above, font=\sffamily\scriptsize\color{textdark}] {$f_{\text{ob}}$};
+    \draw[<->, mutedgray, line width=0.7pt] (-3.4, -1.8) -- (-2.35, -1.8)
+      node[midway, above, font=\sffamily\scriptsize\color{textdark}] {$f_{\text{ob}}$};
+
+    \draw[dotted, mutedgray] (2.25, 0) -- (2.25, 1.9);
+    \draw[dotted, mutedgray] (3.8, 1.9) -- (3.8, 2.0);
+    \draw[<->, mutedgray, line width=0.7pt] (2.25, 1.8) -- (3.8, 1.8)
+      node[midway, below, font=\sffamily\scriptsize\color{textdark}] {$f_{\text{oc}}$};
+
+    \draw[dotted, mutedgray] (3.8, -1.9) -- (3.8, -3.1);
+    \draw[dotted, mutedgray] (5.1, 0.1) -- (5.1, -2.55);
+    \draw[<->, mutedgray, line width=0.7pt] (0.5, -2.45) -- (5.1, -2.45)
+      node[midway, above, font=\sffamily\scriptsize\color{textdark}] {$b$};
+
+    \draw[<->, azharblue, line width=0.8pt] (-3.4, -3.0) -- (3.8, -3.0)
+      node[midway, below, font=\sffamily\scriptsize\color{azharblue}] {$L$};
+  \end{tikzpicture}
+  \caption{Course of light rays and image formation in a compound optical microscope.}
+  \label{fig:microscope_rays}
+\end{figure}
+
+The total angular magnification $p$ of the compound microscope is given approximately by:
+\begin{equation}
+  p = p_{\text{ob}} \cdot p_{\text{oc}} = \frac{L \cdot b}{f_{\text{ob}} \cdot f_{\text{oc}}}
+  \label{eq:microscope_mag}
+\end{equation}
+where $L$ is the optical tube length, $b = \qty{25}{\centi\meter}$ is the least distance of distinct vision, $f_{\text{ob}}$ is the objective focal length, and $f_{\text{oc}}$ is the eyepiece focal length.
+
+\subsection{Diffraction, Resolving Power, and Numerical Aperture}
+
+Useful magnification requires not only enlarging an image, but also revealing fine spatial detail. The ability of a microscope to distinguish two closely spaced specimen points separated by a minimum distance $d$ is called its \textbf{resolving power}, and is fundamentally governed by wave diffraction and interference. Ernst Abbe first demonstrated that microscopic features act like a fine diffraction grating (Figure~\ref{fig:diffraction_grating}), splitting incident illumination into diffracted beams. To form a faithful real image in the objective, at least two interfering rays (e.g., the zeroth-order and first-order diffracted rays) must enter the objective aperture in phase.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85, >=stealth]
+      % Diffraction grating dashed line
+      \draw[azharblue, dashed, line width=1.6pt] (-2.6, 0) -- (2.6, 0);
+      % Incident parallel rays from below
+      \foreach \x in {-1.6, -0.8, 0, 0.8, 1.6} {
+        \draw[->, mutedgray, line width=0.8pt] (\x, -1.1) -- (\x, -0.05);
+      }
+      % Undeflected central ray
+      \draw[->, azharblue, line width=1.0pt] (0, 0) -- (0, 1.7);
+      % First-order diffracted rays
+      \draw[->, bioteal!80!black, line width=1.0pt] (0, 0) -- (-0.95, 1.85);
+      \draw[->, bioteal!80!black, line width=1.0pt] (0, 0) -- (0.95, 1.85);
+      % Higher-order diffracted rays
+      \draw[->, textdark, line width=0.9pt] (0, 0) -- (-2.15, 1.65);
+      \draw[->, textdark, line width=0.9pt] (0, 0) -- (2.15, 1.65);
+      % Objective cap arc
+      \draw[azharblue, line width=1.0pt] (-1.0, 1.95) arc[start angle=125, end angle=55, radius=1.74cm];
+      \draw[azharblue, line width=0.8pt] (-1.0, 1.95) -- (1.0, 1.95);
+      \draw[dotted, mutedgray] (0, 1.7) -- (0, 2.25);
+      % Angle phi
+      \draw[warnred, line width=0.8pt] (0, 0.75) arc[start angle=90, end angle=62, radius=0.75cm];
+      \node[font=\sffamily\scriptsize\color{warnred}] at (0.25, 0.98) {$\varphi$};
+    \end{tikzpicture}
+    \caption{Diffraction of light rays in the openings of a specimen placed in front of the objective.}
+    \label{fig:diffraction_grating}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85, >=stealth]
+      % Optical axis
+      \draw[mutedgray, line width=0.7pt] (-2.9, 0) -- (3.1, 0);
+      % Cone from C to objective ellipse
+      \fill[softbg] (1.35, 0) ellipse (0.28cm and 0.92cm);
+      \draw[azharblue, line width=1.0pt] (1.35, 0) ellipse (0.28cm and 0.92cm);
+      \draw[azharblue, line width=1.0pt] (-1.9, 0) -- (1.35, 0.92);
+      \draw[azharblue, line width=1.0pt] (-1.9, 0) -- (1.35, -0.92);
+      % Angle arc phi
+      \draw[warnred, line width=0.9pt] (-0.85, 0) arc[start angle=0, end angle=-16, radius=1.05cm];
+      \node[font=\sffamily\scriptsize\color{warnred}] at (-0.45, -0.26) {$\varphi$};
+      % Labels
+      \fill[azharblue] (-1.9, 0) circle (1.5pt);
+      \node[anchor=north, font=\sffamily\scriptsize\color{textdark}] at (-1.9, -0.08) {$C$};
+      \node[anchor=west, font=\sffamily\scriptsize\color{azharblue}] at (1.78, 0.45) {Objective};
+    \end{tikzpicture}
+    \caption{Aperture half-angle $\varphi$ formed between the optical axis and the extreme marginal ray entering the objective from point $C$.}
+    \label{fig:aperture_angle}
+  \end{minipage}
+\end{figure}
+
+From Abbe's diffraction analysis, the minimum resolvable distance $d$ between two point objects is:
+\begin{equation}
+  d = \frac{\lambda}{n \sin\varphi}
+  \label{eq:abbe_limit}
+\end{equation}
+where $\lambda$ is the wavelength of the illuminating radiation, $n$ is the refractive index of the medium between the specimen and the objective lens, and $\varphi$ is the half-aperture angle formed between the optical axis and the outermost accepted ray from specimen point $C$ (Figure~\ref{fig:aperture_angle}).
+
+The reciprocal of $d$ defines the \textbf{resolving power} $Z$ of the microscope:
+\begin{equation}
+  Z = \frac{1}{d} = \frac{n \sin\varphi}{\lambda}
+  \label{eq:resolving_power}
+\end{equation}
+Modeling the specimen as a transparent grating with slit spacing $d$, the first-order diffracted beam can only enter the objective when its diffraction angle does not exceed $\varphi$; if the slit spacing is smaller than $d$, the diffracted beam misses the objective entirely and only an unresolved bright field is observed.
+
+The dimensionless quantity in the denominator of Equation~\eqref{eq:abbe_limit} is defined as the \textbf{numerical aperture} ($a$, or $\text{NA}$):
+\begin{equation}
+  a = n \sin\varphi
+  \label{eq:numerical_aperture}
+\end{equation}
+A larger numerical aperture yields higher resolving power (smaller $d$). To increase $a$ and $Z$, a transparent \textbf{immersion medium} of refractive index $n > 1$ (such as cedar oil with $n = 1.55$ or $\alpha$-bromonaphthalene with $n = 1.66$) is placed between the specimen cover slip and the objective, or a shorter illumination wavelength $\lambda$ is used.
+
+\subsection{Principle of Numerical Aperture Measurement}
+
+To measure the numerical aperture of an objective in air ($n \approx 1$), consider the optical geometry in Figure~\ref{fig:na_setup}. Let $AB$ denote the objective lens centered at $O$, and $MN$ represent the specimen plane of sharp focus containing point $C$ on the optical axis. Rays passing through $C$ and entering the objective form a sharp image on screen $P_2$. Placing a small graduated optical bench $P_1$ perpendicular to the optical axis at a distance $L$ in front of $MN$, and extending the marginal boundary rays $AC$ and $BC$ backward to $P_1$, defines two symmetrical extreme positions $S_1$ and $S_2$ separated by distance $2s = |S_2 - S_1|$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.92, >=stealth]
+    % Optical axis
+    \draw[mutedgray, line width=0.7pt] (-4.4, 0) -- (4.8, 0);
+
+    % Optical bench P1 at x = -3.4
+    \draw[azharblue, line width=1.0pt, fill=softbg] (-3.55, -1.6) rectangle (-3.25, 1.6);
+    \node[anchor=south, font=\sffamily\scriptsize\bfseries\color{azharblue}] at (-3.4, 1.65) {$P_1$};
+
+    % Specimen plane MN with aperture at C (x = 0)
+    \draw[azharblue, line width=1.0pt, fill=azharblue!15] (-0.15, 0.25) rectangle (0.15, 1.55);
+    \draw[azharblue, line width=1.0pt, fill=azharblue!15] (-0.15, -1.55) rectangle (0.15, -0.25);
+    \node[anchor=east, font=\sffamily\scriptsize\color{textdark}] at (-0.22, 1.35) {$M$};
+    \node[anchor=east, font=\sffamily\scriptsize\color{textdark}] at (-0.22, -1.35) {$N$};
+    \node[anchor=north west, font=\sffamily\scriptsize\color{textdark}] at (0.12, -0.15) {$C$};
+
+    % Objective lens AB at x = 2.6
+    \draw[azharblue, line width=1.1pt, fill=softbg]
+      (2.6, -1.2) .. controls (2.42, -0.4) and (2.42, 0.4) .. (2.6, 1.2)
+      .. controls (2.78, 0.4) and (2.78, -0.4) .. (2.6, -1.2);
+    \node[anchor=south, font=\sffamily\scriptsize\color{textdark}] at (2.5, 1.22) {$A$};
+    \node[anchor=north, font=\sffamily\scriptsize\color{textdark}] at (2.5, -1.22) {$B$};
+    \node[anchor=west, font=\sffamily\scriptsize\color{textdark}] at (2.72, 0.18) {$O$};
+
+    % Screen P2 at x = 4.1
+    \draw[azharblue, line width=1.0pt] (4.1, -1.65) -- (4.1, 1.65);
+    \node[anchor=south, font=\sffamily\scriptsize\bfseries\color{azharblue}] at (4.1, 1.68) {$P_2$};
+
+    % Marginal rays S2 -> C -> B -> P2 and S1 -> C -> A -> P2
+    \draw[bioteal!80!black, line width=0.95pt] (-3.25, 1.15) -- (0, 0) -- (2.6, -0.9) -- (4.1, -1.42);
+    \draw[bioteal!80!black, line width=0.95pt] (-3.25, -1.15) -- (0, 0) -- (2.6, 0.9) -- (4.1, 1.42);
+
+    % Points S1, S2, O'
+    \fill[warnred] (-3.25, 1.15) circle (1.7pt);
+    \fill[warnred] (-3.25, -1.15) circle (1.7pt);
+    \fill[azharblue] (-3.25, 0) circle (1.5pt);
+    \node[anchor=south west, font=\sffamily\scriptsize\color{warnred}] at (-3.22, 1.15) {$S_2$};
+    \node[anchor=north west, font=\sffamily\scriptsize\color{warnred}] at (-3.22, -1.15) {$S_1$};
+    \node[anchor=south west, font=\sffamily\scriptsize\color{textdark}] at (-3.22, 0.05) {$O'$};
+
+    % Angle arcs phi
+    \draw[warnred, line width=0.8pt] (-1.2, 0) arc[start angle=180, end angle=160.5, radius=1.2cm];
+    \draw[warnred, line width=0.8pt] (-1.2, 0) arc[start angle=180, end angle=199.5, radius=1.2cm];
+    \node[font=\sffamily\scriptsize\color{warnred}] at (-1.45, 0.28) {$\varphi$};
+    \node[font=\sffamily\scriptsize\color{warnred}] at (-1.45, -0.28) {$\varphi$};
+
+    \draw[warnred, line width=0.8pt] (1.1, 0) arc[start angle=0, end angle=19.1, radius=1.1cm];
+    \draw[warnred, line width=0.8pt] (1.1, 0) arc[start angle=0, end angle=-19.1, radius=1.1cm];
+    \node[font=\sffamily\scriptsize\color{warnred}] at (1.35, 0.25) {$\varphi$};
+    \node[font=\sffamily\scriptsize\color{warnred}] at (1.35, -0.25) {$\varphi$};
+
+    % Dimension arrows for 2s and L
+    \draw[<->, azharblue, line width=0.8pt] (-4.15, -1.15) -- (-4.15, 1.15)
+      node[midway, left, font=\sffamily\scriptsize\color{azharblue}] {$2s$};
+    \draw[dotted, mutedgray] (-3.25, 1.15) -- (-4.25, 1.15);
+    \draw[dotted, mutedgray] (-3.25, -1.15) -- (-4.25, -1.15);
+
+    \draw[<->, azharblue, line width=0.8pt] (-3.25, -1.95) -- (0, -1.95)
+      node[midway, below, font=\sffamily\scriptsize\color{azharblue}] {$L$};
+    \draw[dotted, mutedgray] (-3.25, -1.15) -- (-3.25, -2.05);
+    \draw[dotted, mutedgray] (0, -1.55) -- (0, -2.05);
+  \end{tikzpicture}
+  \caption{Optical bench geometry for measuring the numerical aperture $a = \sin\varphi$ of a microscope objective.}
+  \label{fig:na_setup}
+\end{figure}
+
+When the spotlight source is moved along $P_1$ to $S_1$, observing directly down the microscope tube (with the eyepiece removed) reveals a bright spot just grazing boundary $A$ of the objective aperture. Moving the source to the symmetrical point $S_2$ shifts the brightening to boundary $B$. From the right triangle $\triangle O'S_1 C$ in Figure~\ref{fig:na_setup}:
+\begin{equation}
+  \sin\varphi = \frac{O'S_1}{S_1 C} = \frac{O'S_2}{S_2 C}
+  \label{eq:sin_phi_geom}
+\end{equation}
+Since $n_{\text{air}} \approx 1$ and $O'S_1 = O'S_2 = s = |S_2 - S_1|/2$, the numerical aperture of the objective is:
+\begin{equation}
+  a = \sin\varphi = \frac{s}{\sqrt{s^2 + L^2}}
+  \label{eq:na_formula}
+\end{equation}
+
+\section{Apparatus \& Materials}
+\begin{itemize}
+  \item Compound optical microscope with removable eyepiece and multiple objective lenses.
+  \item Graduated optical bench ($P_1$) with millimeter scale (\qty{1}{\milli\meter} resolution).
+  \item Movable spotlight source mounted on the optical bench slider.
+  \item Prepared microscope specimen slide and millimeter ruler.
+\end{itemize}
+
+\section{Experimental Procedure}
+\begin{enumerate}
+  \item \textbf{Focusing the Specimen:} Place a specimen slide on the microscope stage and adjust the tube height using the focusing knobs until a sharp image is obtained. Once focused, remove the specimen slide and carefully pull out the eyepiece.
+  \item \textbf{Optical Bench Alignment:} Position the spotlight source on the graduated optical bench $P_1$ perpendicularly in front of the microscope optical axis, and measure the axial distance $L$ between the plane of sharp focus $MN$ and the lamp travel line $S_1 S_2$ (to \qty{1}{\milli\meter} precision).
+  \item \textbf{Marginal Ray Determination:} Looking directly down the open microscope tube, slide the spotlight along $P_1$ until the last visible ray from the source grazes edge $A$ of the objective lens; record this position as $S_1$. Slide the spotlight to the opposite side until the ray grazes the opposite edge $B$; record this position as $S_2$.
+  \item \textbf{Repeatability \& Objective Series:} Repeat the measurements three times for each objective lens (changing $L$ if appropriate), compute $s = |S_2 - S_1|/2$, calculate $a = s/\sqrt{s^2 + L^2}$ using Equation~\eqref{eq:na_formula}, and record the mean numerical aperture $\bar{a}$ in Table~\ref{tab:na_data}.
+\end{enumerate}
+
+\section{Data \& Observations}
+
+\begin{table}[H]
+  \centering
+  \caption{Measurements and calculated numerical aperture ($a$) for microscope objectives.}
+  \label{tab:na_data}
+  \renewcommand{\arraystretch}{1.55}%
+  \begin{tabularx}{\linewidth}{@{} l c *{6}{>{\centering\arraybackslash}X} @{}}
+    \toprule
+    \textbf{Objective No.} &
+    \textbf{Trial} &
+    \textbf{$L$ (\unit{\milli\meter})} &
+    \textbf{$S_1$ (\unit{\milli\meter})} &
+    \textbf{$S_2$ (\unit{\milli\meter})} &
+    \textbf{$s$ (\unit{\milli\meter})} &
+    \textbf{$a$} &
+    \textbf{Average $\bar{a}$} \\
+    \midrule
+    \multirow{3}{*}{Objective 1} & 1 & & & & & & \multirow{3}{*}{} \\ \cline{2-7}
+     & 2 & & & & & & \\ \cline{2-7}
+     & 3 & & & & & & \\ \midrule
+    \multirow{3}{*}{Objective 2} & 1 & & & & & & \multirow{3}{*}{} \\ \cline{2-7}
+     & 2 & & & & & & \\ \cline{2-7}
+     & 3 & & & & & & \\ \midrule
+    \multirow{3}{*}{Objective 3} & 1 & & & & & & \multirow{3}{*}{} \\ \cline{2-7}
+     & 2 & & & & & & \\ \cline{2-7}
+     & 3 & & & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Discussion \& Review Questions}
+\begin{enumerate}
+  \item Explain the physical meaning of numerical aperture ($\text{NA} = n\sin\varphi$) and why a higher $\text{NA}$ improves the resolving power $Z = 1/d$ of a microscope.
+  \item Why can an oil-immersion objective achieve a numerical aperture greater than $1.0$, whereas a dry air objective is always limited to $\text{NA} < 1.0$?
+  \item In Abbe's diffraction model, what happens to the image of a fine grating if the first-order diffracted rays miss the objective aperture?
+  \item Calculate the theoretical minimum resolvable distance $d$ for green light ($\lambda = \qty{550}{\nano\meter}$) using a dry objective with $\text{NA} = 0.65$ versus an oil-immersion objective with $\text{NA} = 1.25$.
+\end{enumerate}
+
+% --- Post-Lab Study & Evaluation Sheet ----------------------------------------
+\setevalquestion{Derive the working relation $a = s/\sqrt{s^2 + L^2}$ from the optical bench geometry, and explain two physical methods by which the resolving power $Z$ of an optical microscope can be increased.}
+\input{templates/post_lab_report.tex}

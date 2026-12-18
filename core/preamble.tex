@@ -10,6 +10,7 @@
 \usepackage[scaled=0.95]{helvet}
 \usepackage{microtype}
 \usepackage[skip=6pt plus 2pt, indent=0pt]{parskip}
+\linespread{1.15}
 
 % --- Page Geometry ------------------------------------------------------------
 \usepackage[
@@ -18,7 +19,7 @@
   bottom=2.5cm,
   left=2.2cm,
   right=2.2cm,
-  headheight=22pt,
+  headheight=24pt,
   headsep=0.8cm,
   footskip=1.2cm
 ]{geometry}
@@ -53,6 +54,9 @@
 \usepackage{tabularx}
 \usepackage{multirow}
 \usepackage{colortbl}
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabular}{\small\linespread{1.0}\selectfont}
+\AtBeginEnvironment{tabularx}{\small\linespread{1.0}\selectfont}
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{float}
@@ -151,6 +155,12 @@
 
 % --- Sectioning & TOC Styling -------------------------------------------------
 \usepackage{titlesec}
+\usepackage{needspace}
+
+% Prevent orphan headings at page bottoms
+\pretocmd{\section}{\needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{3.5\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\needspace{3\baselineskip}}{}{}
 
 % Clean styling for standard chapters (e.g., Table of Contents)
 \titleformat{\chapter}[display]
@@ -166,7 +176,7 @@
   {\thesection}
   {0.7em}
   {}
-  [\vspace{2pt}{\color{bioteal!50}\titlerule[0.6pt]}]
+  [\vspace{2pt}{\color{bioteal!50}\titlerule[0.6pt]}\nopagebreak]
 \titlespacing*{\section}{0pt}{14pt}{6pt}
 
 \titleformat{\subsection}

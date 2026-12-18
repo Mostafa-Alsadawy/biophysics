@@ -1,0 +1,198 @@
+% ==============================================================================
+% experiments/exp05_protein_annotation/exp05.tex
+% Experiment 5: Computational Protein Function Annotation Using Gene Ontology
+% ==============================================================================
+
+\experiment[Protein Function Annotation]{5}{Computational Protein Function Annotation Using Gene Ontology}
+
+\begin{objectivesbox}
+  \begin{itemize}
+    \item Understand the concept of protein annotation and how structural, sequence, and evolutionary metadata catalog protein function.
+    \item Distinguish the three structured Gene Ontology (GO) domains: \textbf{Cellular Component}, \textbf{Molecular Function}, and \textbf{Biological Process}.
+    \item Annotate an uncharacterized or query protein sequence using web-based bioinformatics tools: \textbf{g:Profiler}, \textbf{InterProScan}, \textbf{GO PubMed}, and \textbf{GOanna}.
+    \item Recognize the scope and limitations of Gene Ontology annotations in systems biology and proteomics.
+  \end{itemize}
+\end{objectivesbox}
+
+\begin{biorelevance}
+  Modern high-throughput genome sequencing generates millions of putative protein-coding sequences far faster than they can be characterized biochemically in the wet lab. Functional annotation transfers verified experimental knowledge from homologous proteins in model organisms to newly sequenced targets using standardized vocabularies such as the Gene Ontology (GO). Clinically and biophysically, GO enrichment and domain annotation reveal which metabolic pathways, membrane transport complexes, or signaling cascades are disrupted in genetic disorders and cancer.
+\end{biorelevance}
+
+\begin{safetybox}
+  \begin{itemize}
+    \item \textbf{Evidence Code Verification:} Always distinguish computationally inferred GO annotations (e.g., IEA -- Inferred from Electronic Annotation) from experimentally validated annotations before drawing biological conclusions.
+    \item \textbf{Data Privacy \& Format Hygiene:} Submit clean FASTA sequences or standard accession identifiers to public annotation servers and archive downloaded Excel/tabular outputs with query timestamps.
+  \end{itemize}
+\end{safetybox}
+
+\section{Theoretical Background}
+
+Proteins are characterized by numerous physical, chemical, and biological parameters including molecular weight, isoelectric point, subcellular localization, structural domains, and physiological function. Elucidating and systematically cataloging this information is called \textbf{protein annotation}. Because a protein's amino acid sequence dictates its tertiary fold, evolutionary homology, and biochemical interactions, sequence and structure analysis forms the foundation of functional annotation. Moreover, because core cellular processes are conserved across organisms, functional knowledge verified in one species can frequently be inferred for homologous proteins in other species.
+
+\subsection{The Three Gene Ontology (GO) Domains}
+
+To standardize functional descriptions across species and databases, the \textbf{Gene Ontology (GO) Consortium} (\url{http://www.geneontology.org/}) established three structured, controlled vocabularies covering distinct biological aspects of a gene product:
+\begin{itemize}
+  \item \textbf{Cellular Component:} Specifies the subcellular location or macromolecular complex where the protein is active (e.g., ribosome, proteasome, nuclear membrane, Golgi apparatus, or extracellular matrix).
+  \item \textbf{Molecular Function:} Describes the elemental biochemical activity of the protein at the molecular level, such as enzymatic catalysis, ligand binding, or transmembrane transport (e.g., oxidoreductase, kinase, receptor).
+  \item \textbf{Biological Process:} Refers to a broader, multi-step biological objective or pathway achieved by an organized assembly of molecular functions (e.g., cell growth and maintenance, signal transduction, oxidative phosphorylation).
+\end{itemize}
+
+As an illustrative example, \emph{cytochrome $c$} is annotated across all three GO domains as having the \textbf{molecular function} of an \emph{oxidoreductase}, participating in the \textbf{biological processes} of \emph{oxidative phosphorylation} and \emph{induction of programmed cell death}, and residing in the \textbf{cellular component} of the \emph{mitochondrial matrix and inner mitochondrial membrane}.
+
+\subsection{Databases, Ontologies, and GO Limitations}
+
+Whereas a \textbf{database} is an organized collection of records designed for storage and retrieval, an \textbf{ontology} formally defines the entities within a domain and the hierarchical semantic relationships linking them, enabling researchers to transform raw sequence data into structured biological knowledge. Alongside core GO portals (\url{http://www.geneontology.org/GO.tools.shtml}), specialized tools include \textbf{g:Profiler}, \textbf{InterProScan}, \textbf{GO PubMed}, \textbf{GOanna}, \textbf{AmiGO}, \textbf{AgBase}, and \textbf{ToppGene}.
+
+Although Gene Ontology captures extensive functional information, its standardized vocabulary does \textbf{not} directly cover:
+\begin{itemize}
+  \item Detailed 3D protein domain boundaries and atomic structural features;
+  \item Quantitative protein--protein interaction networks and pathway kinetics;
+  \item Environmental context, evolutionary history, and tissue expression levels;
+  \item Anatomical or histological organization above the cellular-component level;
+  \item Full experimental methodologies reported in primary research literature.
+\end{itemize}
+
+\section{Software, Tools \& Requirements}
+\begin{itemize}
+  \item Computer workstation with internet access and web browser.
+  \item Query protein sequence in FASTA format (or UniProt/NCBI accession number).
+  \item Gene Ontology tools portal and integrated annotation servers: \textbf{g:Profiler}, \textbf{InterProScan}, \textbf{GO PubMed}, and \textbf{GOanna}.
+\end{itemize}
+
+\section{Experimental Procedure}
+
+\begin{enumerate}
+  \item \textbf{Prepare Input \& Open GO Tools Portal:} Download the query protein sequence in FASTA format. Navigate to the Gene Ontology tools directory (\url{http://www.geneontology.org/GO.tools.shtml}, Figure~\ref{fig:go_portal}) and select the annotation tools described below.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.33\textheight, keepaspectratio]{figures/exp05_protein_annotation/image29.png}
+  \caption{Gene Ontology Consortium tools portal providing access to annotation and enrichment utilities.}
+  \label{fig:go_portal}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item \textbf{Gene List \& Functional Profiling with g:Profiler:} Open the \textbf{g:Profiler} web server, which supports functional characterization across $> 85$ species from Ensembl and Ensembl Genomes. Submit the query gene/protein identifier or list (Figure~\ref{fig:gprofiler_in}) and inspect the statistical enrichment and GO annotation output (Figure~\ref{fig:gprofiler_out}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.25\textheight, keepaspectratio]{figures/exp05_protein_annotation/image30.png}
+    \caption{Submitting query entries to the \textbf{g:Profiler} web interface.}
+    \label{fig:gprofiler_in}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.25\textheight, keepaspectratio]{figures/exp05_protein_annotation/image31.png}
+    \caption{\textbf{g:Profiler} output showing matched GO terms and statistical significance.}
+    \label{fig:gprofiler_out}
+  \end{minipage}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{2}
+  \item \textbf{Domain \& Family Recognition with InterProScan:} Open the \textbf{InterProScan} web interface, which integrates multiple signature-recognition algorithms into a unified domain-prediction pipeline. Paste the query FASTA sequence (Figure~\ref{fig:interpro_in}) and run the scan. Examine both the \textbf{Visual Output} displaying functional domains along the sequence (Figure~\ref{fig:interpro_vis}) and the \textbf{Tool Output} specifying protein family and superfamily classifications (Figure~\ref{fig:interpro_tab}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.33\textheight, keepaspectratio]{figures/exp05_protein_annotation/image32.png}
+  \caption{\textbf{InterProScan} submission page for pasting query protein FASTA sequences.}
+  \label{fig:interpro_in}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.27\textheight, keepaspectratio]{figures/exp05_protein_annotation/image33.png}
+  \caption{\textbf{InterProScan} visual output mapping conserved functional domains and signatures.}
+  \label{fig:interpro_vis}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth, height=0.22\textheight, keepaspectratio]{figures/exp05_protein_annotation/image34.png}
+  \caption{\textbf{InterProScan} tabular tool output identifying protein families, superfamilies, and associated GO terms.}
+  \label{fig:interpro_tab}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{3}
+  \item \textbf{Literature-Linked Annotation with GO PubMed:} Open \textbf{GO PubMed} to explore PubMed biomedical abstracts indexed by Gene Ontology terms. Enter the protein name or GO term (Figure~\ref{fig:gopubmed_in}) and review the retrieved reference articles and ontological hierarchy (Figure~\ref{fig:gopubmed_out}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.24\textheight, keepaspectratio]{figures/exp05_protein_annotation/image35.png}
+    \caption{\textbf{GO PubMed} query interface linking biomedical literature to GO terms.}
+    \label{fig:gopubmed_in}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.24\textheight, keepaspectratio]{figures/exp05_protein_annotation/image36.png}
+    \caption{\textbf{GO PubMed} results page displaying indexed literature references.}
+    \label{fig:gopubmed_out}
+  \end{minipage}
+\end{figure}
+
+\begin{enumerate}
+  \setcounter{enumi}{4}
+  \item \textbf{Homology-Based GO Transfer with GOanna:} Open \textbf{GOanna}, which conducts a BLAST similarity search against a GO-annotated protein database. Input the accession number or FASTA sequence, configure BLAST parameters as required, and enter an email address for delivery (Figure~\ref{fig:goanna_in}). Inspect the returned spreadsheet listing homologous database hits and transferred GO annotations (Figure~\ref{fig:goanna_out}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.31\textheight, keepaspectratio]{figures/exp05_protein_annotation/image37.png}
+    \caption{\textbf{GOanna} parameter configuration and sequence submission form.}
+    \label{fig:goanna_in}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.52\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.25\textheight, keepaspectratio]{figures/exp05_protein_annotation/image38.png}
+    \caption{\textbf{GOanna} spreadsheet output showing sequence homology hits and transferred GO terms.}
+    \label{fig:goanna_out}
+  \end{minipage}
+\end{figure}
+
+\section{Data \& Observations}
+
+\begin{table}[H]
+  \centering
+  \caption{Summary of functional annotations retrieved across Gene Ontology tools.}
+  \label{tab:annotation_data}
+  \renewcommand{\arraystretch}{1.65}%
+  \begin{tabularx}{\linewidth}{@{} l *{4}{>{\raggedright\arraybackslash}X} @{}}
+    \toprule
+    \textbf{Annotation Tool} &
+    \textbf{Molecular Function} &
+    \textbf{Biological Process} &
+    \textbf{Cellular Component} &
+    \textbf{Domains / Key Hits} \\
+    \midrule
+    g:Profiler & & & & \\ \hline
+    InterProScan & & & & \\ \hline
+    GO PubMed & & & & \\ \hline
+    GOanna & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Discussion \& Review Questions}
+\begin{enumerate}
+  \item Define the three Gene Ontology (GO) domains and classify the following terms for hemoglobin: \emph{oxygen binding}, \emph{oxygen transport}, and \emph{erythrocyte cytosol}.
+  \item What is the fundamental difference between a biological sequence database and a formal ontology?
+  \item How does InterProScan infer protein function differently from a BLAST-based tool such as GOanna?
+  \item List three biological properties or experimental aspects that Gene Ontology annotations do not directly capture.
+\end{enumerate}
+
+% --- Post-Lab Study & Evaluation Sheet ----------------------------------------
+\setevalquestion{Explain how the Gene Ontology framework standardizes protein function annotation across organisms, illustrate its three domains using a concrete biological protein example, and compare domain-signature scanning (InterProScan) with homology-based annotation transfer (GOanna).}
+\input{templates/post_lab_report.tex}
